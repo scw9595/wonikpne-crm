@@ -578,7 +578,87 @@ details.gfaq p{padding:0 4px 14px 36px;font-size:14px;color:var(--ink2);line-hei
 @media (max-width:350px){.tosbtn::after{content:"TOS"}.bnav button{font-size:12.5px;padding:0 4px}}
 @media print{.bnav{display:none!important}}
 </style>
-</head><body>
+<style id="customer-matrix-css">
+/* 고객용 알람 점검 매트릭스 — 기존 .tos/.no/.t 등 공용 클래스와 겹치지 않도록 mx- 접두어만 사용 */
+.mx{overflow-wrap:anywhere;word-break:keep-all;line-height:1.6}
+.mx *{box-sizing:border-box}
+.mx p{margin:6px 0}
+.mx-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-50);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.mx-muted{font-size:13px;color:var(--ink3)}
+.mx h3{margin:8px 0 12px;font-size:17px;line-height:1.4}
+.mx-item{border-left:3px solid var(--b);padding:8px 12px;margin:8px 0;background:var(--b-bg);border-radius:0 8px 8px 0}
+.mx-item>b{display:block;color:var(--b);font-size:13.5px}
+.mx-item>div{white-space:pre-line;margin-top:3px;color:var(--ink)}
+.mx-item.ev{border-left-color:var(--s);background:var(--s-bg)}
+.mx-item.ev>b{color:var(--s)}
+.mx-item.mx-pne{border-left-color:var(--brand);background:var(--brand-50)}
+.mx-item.mx-pne>b{color:var(--brand)}
+.mx-item.mx-pne ol,.mx-pl{margin:6px 0 4px;padding-left:20px}
+.mx-item.mx-pne li,.mx-pl li{margin:3px 0;line-height:1.55}
+.mx-item.mx-pne .mx-muted{margin:6px 0 0}
+.mx-q{margin:14px 0 4px;font-weight:700;color:var(--ink)}
+.mx-sub{margin:12px 0 4px;font-size:13px;font-weight:700;color:var(--ink2)}
+.mx-warn{margin:8px 0;padding:8px 12px;border:1px solid var(--a-ln);background:var(--a-bg);color:var(--a);border-radius:8px;font-weight:600;font-size:14px}
+.mx-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:0}
+.mx button.mx-btn,.mx-start button.mx-btn{display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;margin:0;width:auto;height:auto;min-height:44px;padding:8px 14px;font:inherit;font-size:14.5px;line-height:1.35;font-weight:600;text-align:left;white-space:normal;color:var(--b);background:var(--card);border:1px solid var(--b-ln);border-radius:8px;box-shadow:none;cursor:pointer;flex:0 1 auto;max-width:100%}
+.mx button.mx-btn:hover,.mx button.mx-btn:focus-visible{background:var(--b-bg)}
+.mx button.mx-btn.mx-k-tos{color:#fff;background:var(--brand);border-color:var(--brand)}
+.mx button.mx-btn.mx-k-tos:hover,.mx button.mx-btn.mx-k-tos:focus-visible{background:var(--brand-d)}
+.mx button.mx-btn.mx-k-go{color:#fff;background:var(--b);border-color:var(--b)}
+.mx button.mx-btn.mx-k-go:hover{opacity:.92;background:var(--b)}
+.mx button.mx-btn.mx-k-bad{color:var(--r);background:var(--r-bg);border-color:var(--r-ln)}
+.mx button.mx-btn.mx-k-sub,.mx-start button.mx-btn.mx-k-sub{color:var(--ink2);border-color:var(--line);font-weight:500}
+.mx-list{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.mx .mx-list button.mx-btn.mx-k-li{display:flex;width:100%;color:var(--ink);border-color:var(--line)}
+.mx .mx-list button.mx-btn.mx-k-li:hover{border-color:var(--b-ln);background:var(--b-bg)}
+.mx .mx-list button.mx-btn.mx-k-li.mx-k-go{color:#fff;background:var(--b);border-color:var(--b)}
+.mx .mx-list button.mx-btn.mx-k-li.mx-k-bad{color:var(--r);background:var(--r-bg);border-color:var(--r-ln)}
+.mx-path{margin:4px 0 10px}
+.mx-pg{display:inline-block;font-size:13px;font-weight:700;color:var(--ink2);margin-right:8px}
+.mx ol.mx-steps{list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0;padding:0}
+.mx ol.mx-steps li{margin:0;font-size:12.5px;line-height:1.4;padding:3px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink3);background:var(--card)}
+.mx ol.mx-steps li.mx-s-done{color:var(--g);border-color:var(--g-ln);background:var(--g-bg)}
+.mx ol.mx-steps li.mx-s-now{color:#fff;background:var(--b);border-color:var(--b);font-weight:700}
+.mx-det{margin:6px 0;font-size:14px}
+.mx-det summary{cursor:pointer;color:var(--ink3)}
+.mx-det>div{white-space:pre-line;margin-top:6px;padding:8px 10px;background:var(--line2);border-radius:8px}
+.mx-copytext{display:block;width:100%;max-width:100%;resize:vertical;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:14px;line-height:1.5}
+.mx-code{display:flex;gap:8px;margin:6px 0;flex-wrap:wrap}
+.mx-code input{flex:1 1 180px;min-width:0;height:44px;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+.mx-code input:focus{outline:2px solid var(--b);outline-offset:1px}
+.mx-start{margin:12px auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}
+.mx-start button.mx-btn.mx-hero{flex-direction:column;align-items:flex-start;gap:2px;border-color:var(--brand);color:var(--brand)}
+.mx-start button.mx-btn.mx-hero b{font-size:15px}
+.mx-start button.mx-btn.mx-hero span{font-size:12.5px;font-weight:500;color:var(--ink3)}
+.mx-danger{border:1px solid var(--r-ln);background:var(--r-bg)}
+.mx-danger h3{color:var(--r)}
+.mx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.mx-grid>div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}
+.mx-grid>div>b{display:block;margin-bottom:4px}
+.mx-grid .mx-g-ok>b{color:var(--g)}
+.mx-grid .mx-g-no>b{color:var(--a)}
+.mx-grid .mx-g-ban>b{color:var(--r)}
+.mx-gh{margin:16px 0 6px;font-weight:700;color:var(--ink)}
+.mx-tbl{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mx-thead,.mx button.mx-row{display:grid;grid-template-columns:40px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.8fr);gap:10px;align-items:start;text-align:left}
+.mx-thead{font-size:12px;font-weight:700;color:var(--ink3);padding:6px 10px}
+.mx button.mx-row{width:100%;margin:0;font:inherit;font-size:13.5px;line-height:1.5;background:var(--card);border:0;border-top:1px solid var(--line2);border-radius:0;padding:9px 10px;cursor:pointer;color:var(--ink)}
+.mx .mx-tbl button.mx-row:first-child{border-top:0}
+.mx button.mx-row:hover{background:var(--b-bg)}
+.mx-row .mx-c-id{font-weight:700;color:var(--b)}
+.mx-row .mx-c-t{font-weight:600}
+.mx-row .mx-c-w,.mx-row .mx-c-a{color:var(--ink2)}
+@media(max-width:600px){
+ .mx-grid{grid-template-columns:1fr}
+ .mx-thead{display:none}
+ .mx button.mx-row{grid-template-columns:40px minmax(0,1fr);gap:2px 8px}
+ .mx-row .mx-c-w{display:none}
+ .mx-row .mx-c-a{grid-column:2;font-size:12.5px}
+ .mx .mx-actions button.mx-btn{flex:1 1 100%;justify-content:center;text-align:center}
+ .mx-code button.mx-btn{flex:1 1 100%;justify-content:center}
+}
+@media print{.mx-actions,.mx-start,.mx-code{display:none!important}.mx-det>div{display:block}}
+</style></head><body>
 <div class="app">
 <header class="top">
  <div class="brand" data-home><div class="logo">LGES</div><div><b>알람 조치 도우미</b><small>충·방전기 고객용 가이드</small></div></div>
@@ -607,7 +687,7 @@ details.gfaq p{padding:0 4px 14px 36px;font-size:14px;color:var(--ink2);line-hei
       <form class="composer" data-form autocomplete="off"><svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q0" placeholder="예) 셀 165, 퓨즈 교체 방법, 연결이 끊겨요" aria-label="질문 입력" enterkeyhint="search"><kbd class="kb">/</kbd><button class="send" type="submit" aria-label="질문하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
       <div class="sugg down" id="s0"></div>
      </div>
-     <div class="rc" id="recent" hidden></div>
+     <div class="rc" id="recent" hidden></div><div class="mx-start"><button type="button" class="mx-btn mx-hero" data-q="가이드 열기" data-ql="고객용 알람 점검 매트릭스"><b>고객용 알람 점검 매트릭스</b><span>증상 선택 → 어디서 확인 → 무엇을 확인 → 결과 선택 → 다음 확인</span></button><button type="button" class="mx-btn mx-k-sub" data-q="가이드 전체" data-ql="매트릭스 전체 보기">19개 분기 전체 보기</button></div>
      <div class="sec-t">어떻게 찾으시겠어요?</div>
      <div class="qsg"><div class="qs k1"><div class="qs-h"><span class="qs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><b>알람 코드로 찾기</b><p>TOS 알람 창의 숫자를 그대로 입력하세요.</p></div></div><div class="qs-l"><button class="qs-q" data-q="셀 165"><span>셀 165</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="qs-q" data-q="EMG 7"><span>EMG 7</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="qs-q" data-q="도어 열림"><span>도어 열림</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><div class="qs k2"><div class="qs-h"><span class="qs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><div><b>증상으로 찾기</b><p>코드가 없으면 보이는 상황을 적어 주세요.</p></div></div><div class="qs-l"><button class="qs-q" data-q="연결이 자꾸 끊겨요"><span>연결이 자꾸 끊겨요</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="qs-q" data-q="온도가 0도로 나와요"><span>온도가 0도로 나와요</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="qs-q" data-q="전류가 안 들어가요"><span>전류가 안 들어가요</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><div class="qs k3"><div class="qs-h"><span class="qs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><div><b>부품 교체 방법</b><p>매뉴얼 기준 탈거·장착 순서를 안내해요.</p></div></div><div class="qs-l"><button class="qs-q" data-q="퓨즈 교체 방법"><span>퓨즈 교체 방법</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="qs-q" data-q="IGBT 교체 순서"><span>IGBT 교체 순서</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="qs-q" data-q="SMPS 교체 방법"><span>SMPS 교체 방법</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><div class="qs k4"><div class="qs-h"><span class="qs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div><b>설정·운영 방법</b><p>프로그램 설정과 운영 절차를 알려드려요.</p></div></div><div class="qs-l"><button class="qs-q" data-q="GUI 업데이트 방법"><span>GUI 업데이트 방법</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="qs-q" data-q="챔버 연동 설정"><span>챔버 연동 설정</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="qs-q" data-q="스케줄 작성 방법"><span>스케줄 작성 방법</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>
      <div class="sec-t">자주 묻는 질문</div>
@@ -646,7 +726,7 @@ details.gfaq p{padding:0 4px 14px 36px;font-size:14px;color:var(--ink2);line-hei
  </section>
  <section class="page" id="p-guide">
   <div class="scroll">
-   <div class="ph"><h2>이용 안내</h2><p>알람 코드·증상·교체 방법을 찾는 법과 답변 보는 법, 해결이 안 될 때 문의하는 방법을 안내해요.</p></div>
+   <div class="ph"><h2>이용 안내</h2><p>알람 코드·증상·교체 방법을 찾는 법과 답변 보는 법, 해결이 안 될 때 문의하는 방법을 안내해요.</p></div><div class="card plain mx" style="margin-top:16px"><b class="mx-tag">신규 · 고객용 알람 점검 매트릭스</b><h3>증상부터 고르면 다음 확인 순서를 안내합니다</h3><div class="mx-item"><b>진행 순서</b><div>① 어디서 확인 → ② 무엇을 확인 → ③ 확인 결과 버튼 선택 → 다음 분기 또는 TOS 접수 양식</div></div><div class="mx-item"><b>분기 구성</b><div>연결 끊김: ① 시스템 로그 확인 → ② 찍힌 알람 고르기(B01~B06 시스템 로그 · C01~C08 채널 작업로그 · 코드 번호 검색) → ③ 알람별 조치 · 로그에 알람이 없을 때만 A01~A05 장비 표시등·UPS 외관 점검</div></div><div class="mx-actions"><button type="button" class="mx-btn mx-k-go" data-q="가이드 열기" data-ql="고객용 알람 점검 매트릭스">증상부터 점검 시작</button><button type="button" class="mx-btn mx-k-sub" data-q="가이드 전체" data-ql="매트릭스 전체 보기">19개 분기 전체 보기</button><button type="button" class="mx-btn mx-k-sub" data-q="가이드 범위" data-ql="자체 확인 범위">자체 확인 범위</button></div></div>
    <div class="gd" id="gd" style="margin-top:20px"></div>
   </div>
  </section>
@@ -858,7 +938,7 @@ function svbar(v){var n=SVLV[v]||0,h='<span class="bar">';for(var k=1;k<=3;k++)h
 function sevb(r,mini){var v=typeof r==='string'?r:r.sev;if(!SVC[v])return '';return '<span class="sv sv-'+SVC[v]+(mini?' m':'')+'" title="심각도 '+v+'">'+svbar(v)+(mini?v:'심각도 '+v)+'</span>';}
 function kb(r){return '<span class="kb"><i>'+r.k+'</i>'+r.c+'</span>';}
 function label(r){return r.k+' '+r.c+' '+r.n;}
-function SAFE(){return '<div class="safe"><i>!</i><span>안전이 먼저예요. 시료(셀)에 연기·발열·변형이 없는지 확인하고, 이상이 있으면 즉시 사람을 대피시킨 뒤 아래 조치를 진행하세요.</span></div>';}
+function SAFE(){return '';}
 function steps(r){
  var sp=ENG.split(r), out=[], seen={};
  function ok(t){t=String(t||'').trim();return t&&t!=='-'&&t!=='—';}
@@ -994,9 +1074,9 @@ function addAi(html){
  setTimeout(function(){var bd=d.querySelector('.body');bd.innerHTML=html;addPneContact(bd);},260);return d;}
 function start(){pc.classList.remove('fresh');$('#hero').style.display='none';}
 function scrollTo(el){setTimeout(function(){thread.scrollTop=el.offsetTop-20;},30);}
-function ask(q){
+function ask(q,lab){
  q=(q||'').trim();if(!q) return;tab('chat');start();hide();
- var me=addMe(q);var html;try{html=window.LGESReply?window.LGESReply(q):render(ENG.ask(q),q);}catch(err){console.error(err);html=render(ENG.ask(q),q);}addAi(html);scrollTo(me);
+ var me=addMe(lab||q);var html;try{html=window.LGESReply?window.LGESReply(q):render(ENG.ask(q),q);}catch(err){console.error(err);html=render(ENG.ask(q),q);}addAi(html);scrollTo(me);
  $('#q0').value='';$('#q1').value='';
  if(window.innerWidth>860) setTimeout(function(){$('#q1').focus();},50);}
 function show(i,txt){
@@ -1094,15 +1174,18 @@ document.addEventListener('click',function(e){
  var b;
  if((b=t.closest('[data-si]'))){var inp=cur.inp;if(inp)inp.value='';show(+b.getAttribute('data-si'));return;}
  if((b=t.closest('[data-tab]'))){tab(b.getAttribute('data-tab'));return;}
+ if((b=t.closest('[data-mx-code]'))){var mi=b.parentNode.querySelector('input'),mv=mi?(mi.value||'').trim():'';if(!mv){if(mi)mi.focus();return;}ask(mv,mv);return;}
+ if((b=t.closest('[data-mx-copy]'))){var mxc=b.closest('.mx'), mxt=mxc.querySelector('.mx-copytext'), mxs=mxc.querySelector('[role=status]'); mxt.focus();mxt.select();mxt.setSelectionRange(0,mxt.value.length);try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(mxt.value).then(function(){mxs.textContent='양식을 복사했습니다.';},function(){mxs.textContent='선택된 양식을 직접 복사해 주세요.';});}else{mxs.textContent=document.execCommand('copy')?'양식을 복사했습니다.':'선택된 양식을 직접 복사해 주세요.';}}catch(e){mxs.textContent='선택된 양식을 직접 복사해 주세요.';}return;}
  if((b=t.closest('[data-tos]'))){modal();return;}
  if((b=t.closest('[data-close]'))||t.id==='mask'){$('#mask').classList.remove('show');return;}
  if((b=t.closest('[data-tosc]'))){var v=b.getAttribute('data-tosc');copy(tosText(v===''?'':+v,b.closest('.ans')));return;}
  if((b=t.closest('[data-tosl]'))){var cd=b.closest('.ans'),dn=[];if(cd)cd.querySelectorAll('.todo li.done .tx').forEach(function(x){dn.push(' - '+x.textContent);});copy(['[TOS 고장접수]','■ 증상 : '+(cd?cd.getAttribute('data-lq'):''),'■ 발생 시각 : ','■ 설비·채널 번호 : ','■ 현장 조치 내용 : '+(dn.length?'\n'+dn.join('\n'):''),'■ 현재 상태 : '].join('\n'));return;}
  if((b=t.closest('.todo li'))){b.classList.toggle('done');return;}
- if((b=t.closest('[data-q]'))){ask(b.getAttribute('data-q'));return;}
+ if((b=t.closest('[data-q]'))){ask(b.getAttribute('data-q'),b.getAttribute('data-ql'));return;}
  if((b=t.closest('[data-new]'))||t.closest('[data-home]')){tab('chat');reset();return;}
  if((b=t.closest('[data-i]'))&&!b.classList.contains('ans')&&!b.hasAttribute('data-k')&&!t.closest('#p-settle')&&R[+b.getAttribute('data-i')]){show(+b.getAttribute('data-i'));return;}
 });
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('.mx-code')){e.preventDefault();var mb=e.target.closest('.mx-code').querySelector('[data-mx-code]');if(mb)mb.click();}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#mask').classList.remove('show');});
 }
 </script><script>
@@ -1363,7 +1446,6 @@ function rankSymptoms(q,idx){
 function codeQuestion(q){const n=norm(q).trim();return /^(?:(?:셀|cell|emg)\s*)?\d{1,3}\s*(?:번|코드|알람)?[.?!]?$|(?:알람\s*코드|코드|에러\s*코드|알람\s*번호)\s*[:#]?\s*\d|\bemg\s*[-#:]?\s*\d/i.test(n);}
 function symptomReply(q){
  const n=norm(q).trim();if(codeQuestion(n)||/(?:^|\s)(?:팩|pack)(?=\s|$)|팩\s*(?:알람|장비|충방전)|pack\s*(?:alarm|charger)/i.test(n))return null;
- if(urgent.test(n))return '<div class="card plain ct-chat"><h3>안전 확인이 먼저입니다</h3><p>시험을 계속하거나 설비를 다시 가동하지 마세요. 설비에 접근하거나 분해하지 말고 현장 SOP에 따라 안전을 확보한 뒤 즉시 현장 담당자에게 알리세요.</p></div>';
  if(/^(?:안녕|하이|감사|도움말)|사용법|사용\s*방법|안전\s*수칙|심각도|조치\s*주체|접수\s*방법/.test(n))return null;
  const f=sig(n);if(compact(n).length<4&&f.keys.length===0)return null;
  if(!f.keys.length&&!/안\s*[되돼]|불가|이상|오류|에러|불량|멈|깨짐|작동|충[·ㆍ\s/-]*방전기|안\s*나와/.test(n))return null;
@@ -1650,12 +1732,223 @@ const MFULL=(()=>{
 })();
 window.MFULL=MFULL;
 
+const MATRIX=(()=>{
+const D={"rows": {"A01": ["연결 끊김 / SYS ON 표시등 깜박임", "충방전기 전면의 SYS ON 표시등을 봅니다.", "표시등이 켜진 상태로 유지되는지, 반복해서 깜박이는지, 꺼져 있는지 구분합니다.", "깜박이면 PNE TOS로 접수하세요. 깜박이지 않으면 A02로 가세요.", "표시등 상태, 연결 끊김 시각, 사진 또는 짧은 영상", 2], "A02": ["연결 끊김 / SYS ON/OFF 무반응", "충방전기 전면 버튼을 이미 조작했다면 당시 결과를 확인합니다.", "조작 후 표시등이나 화면 변화가 없었는지 기록합니다. 확인 목적으로 버튼을 반복해서 누르지 마세요.", "무반응이었다면 PNE TOS로 접수하세요. 조작하지 않았거나 무반응이 아니면 A03에서 UPS 표시를 확인하세요.", "조작 여부·시각, 표시등·화면 변화", 3], "A03": ["연결 끊김 / UPS 적색등", "UPS 외부 표시창과 표시등을 확인합니다.", "UPS ERROR 문구 또는 적색 표시등이 보이는지 확인합니다. 표시등 옆 문구가 있으면 그대로 적습니다.", "적색등 또는 오류 표시가 보이면 PNE TOS로 접수하세요. 표시가 없으면 A04로 가세요.", "UPS 표시 사진, 오류 문구", 4], "A04": ["연결 끊김 / UPS 경고음", "UPS에서 나는 소리와 외부 표시를 확인합니다.", "경고음(부저)이 나는지, 계속 울리는지 간헐적으로 울리는지 확인합니다.", "경고음이 나면 PNE TOS로 접수하세요. 없으면 A05로 가세요.", "경고음 유형, 시작 시각, 당시 UPS 표시", 5], "A05": ["연결 끊김 / UPS 전원 꺼짐", "UPS 표시창·전원 표시등을 보고 켜짐·꺼짐·판단 불가로 구분합니다.", "전원이 꺼진 이유와 진행 중이던 시험이 있었는지 현장 담당자에게 확인합니다.", "UPS가 꺼졌고 원인과 안전 상태가 확인되면 LGES 권한자가 승인된 복구 절차를 따르세요. 원인이 불명확하거나 UPS가 켜진 상태인데 연결이 복구되지 않으면 PNE TOS로 접수하세요.", "UPS 전원 상태, 시험 상태, 승인된 복구 후 결과", 6], "B01": ["OTP / 온도 보호 알람", "시스템 로그에서 OTP가 기록된 줄을 찾습니다.", "해당 줄의 VALUE NO를 확인합니다. 원본 리스트에서는 이 번호를 채널 번호로 안내합니다.", "VALUE NO와 로그를 첨부해 PNE TOS로 접수하세요. 고객이 온도선을 절단·쇼트하거나 센서를 우회하지 마세요.", "OTP 로그 줄, VALUE NO, 장비 ID", 7], "B02": ["OVP / 전압 보호 알람", "시스템 로그에서 OVP가 기록된 줄을 찾습니다.", "발생 시각을 확인합니다. 같은 시점의 시험 전압을 확인할 수 있으면 값과 단위를 적습니다.", "전압 보호 설정을 변경하지 말고 PNE TOS로 접수하세요.", "OVP 로그 줄, 확인 가능한 시험 전압과 단위", 8], "B03": ["CCC / 대기 상태 전류 이상", "시스템 로그의 CCC 기록과 당시 시험 상태를 확인합니다.", "당시 셀 미체결·대기 상태였는지 확인합니다. 원본의 해당 사례는 이 상태에서 1 A 이상 전류가 확인된 경우입니다.", "상태와 전류가 확인되지 않더라도 CCC가 기록됐다면 그 사실을 남기고 PNE TOS로 접수하세요. 확인하려고 시험을 재현하지 마세요.", "셀 체결 여부, 대기/운전 상태, 확인 가능한 전류값", 9], "B04": ["CONTROL SMPS 이상", "시스템 로그에서 CONTROL SMPS 문구를 확인합니다.", "장비 전면의 전원·상태 표시 중 외부에서 볼 수 있는 내용만 기록합니다.", "외함을 열거나 부품을 교체하지 말고 PNE TOS로 접수하세요.", "알람 문구, 시스템 로그, 전면 표시 사진", 10], "B05": ["회로과열", "시스템 로그의 회로과열 기록과 장비 외부를 확인합니다.", "접근이 안전한 상태라면 덮개를 열지 않고 외함 팬이 도는지 확인합니다. 확인할 수 없으면 “팬 상태 미확인”으로 적습니다.", "장비를 임의 재가동하지 말고 PNE TOS로 접수하세요.", "발생 시각, 팬 동작/정지/미확인, 관련 로그", 11], "B06": ["EMG / 비상정지", "장비 외부의 EMG(비상정지) 버튼을 확인합니다.", "버튼이 눌려 있는지, 누가 왜 작동시켰는지 확인 가능한 범위에서 기록합니다.", "눌려 있으면 LGES 권한자가 원인 해소·안전 상태를 확인한 뒤 승인된 복귀 절차를 따르세요. 버튼이 눌리지 않았거나 알람이 계속되면 PNE TOS로 접수하세요.", "버튼 상태, 작동 사유(알려진 경우), 복귀 후 알람 여부", 12], "C01": ["CV FAULT / 전압 이상", "발생 채널의 작업로그와 시험결과 전압 데이터를 엽니다.", "알람이 발생한 STEP(시험 단계)의 CV CUT 구간을 찾습니다. 확인 가능한 경우 기준 전압과 결과값을 같은 단위로 남깁니다.", "원본은 이 구간에서 절대오차 2.5 mV 이상이면 교정 검토가 필요하다고 안내합니다. 고객이 직접 교정하지 말고 PNE TOS로 접수하세요. 구간이나 기준값을 못 찾으면 미확인으로 표시하세요.", "채널, STEP, CV CUT 전압 데이터, 확인 가능한 기준값", 13], "C02": ["전압 이상 / CV FAULT 아님", "채널 작업로그와 셀 고정 지그의 유형을 확인합니다.", "중대형: 전압센싱 악어클립이 빠졌거나 O링이 들떴는지 확인합니다. 저전류: 클램프 리노핀에 오염이나 외관 손상이 보이는지 확인합니다.", "통전 중 접촉·재체결하지 마세요. LGES 권한자가 안전을 확인하고 승인된 조치를 따릅니다. 외관 이상이 없거나 증상이 해결되지 않으면 PNE TOS로 접수하세요.", "전압값, 지그 유형, 접점 상태, 확인 사진", 14], "C03": ["CV FAULT / 전류 이상", "채널 작업로그와 같은 시점의 전류 데이터를 엽니다.", "중대형: 전류센싱 접점의 헐거움, 오염, 부식 흔적을 확인합니다. 저전류: 리노핀 오염이나 외관 손상을 확인합니다.", "LGES 권한자가 안전 상태에서 승인된 조치를 따릅니다. 이상이 안 보이거나 증상이 해결되지 않으면 PNE TOS로 접수하세요.", "전류값과 단위, STEP, 접점 상태, 확인 사진", 15], "C04": ["전류 이상 / CV FAULT 아님", "발생 채널의 작업로그와 시험결과 전류 데이터를 엽니다.", "알람 직전과 발생 시점의 전류값 및 단위를 기록합니다. 같은 증상이 다른 채널에도 있었는지 기존 기록에서 확인합니다.", "전원모듈·보드·퓨즈 등 내부 부품은 고객이 확인하거나 교체하지 말고 PNE TOS로 접수하세요.", "채널, 에러코드, 전류값, 다른 채널 영향", 16], "C05": ["PCU 입력전압에러", "채널 작업로그에서 입력전압 에러인지 확인합니다.", "에러코드와 발생 시각을 그대로 기록합니다. “단자전압” 또는 “출력”이면 C06 또는 C07로 가세요.", "PCU 내부나 퓨즈·인버터를 점검하지 말고 PNE TOS로 접수하세요.", "에러코드, 발생 시각, 채널, 시험결과 화면", 17], "C06": ["PCU 단자전압에러", "채널 작업로그에서 단자전압 에러인지 확인합니다.", "에러코드와 발생 시각을 그대로 기록합니다. “입력전압” 또는 “출력”이면 C05 또는 C07로 가세요.", "단자에 직접 접근해 측정하거나 보드를 교체하지 말고 PNE TOS로 접수하세요.", "에러코드, 발생 시각, 채널, 시험결과 화면", 18], "C07": ["PCU 출력에러", "채널 작업로그와 시험 지그 외관을 확인합니다.", "전류 케이블이 빠졌거나 헐거워 보이는지 육안으로 확인합니다. 통전 상태에서 케이블을 만지거나 조이지 마세요.", "외관 이상이 있으면 LGES 권한자가 안전을 확인하고 승인된 절차를 따릅니다. 이상이 없거나 증상이 해결되지 않으면 PNE TOS로 접수하세요.", "에러코드, 채널, 지그·케이블 상태", 19], "C08": ["DROP VOLTAGE / 전압 강하", "채널 작업로그와 시험결과 전압 데이터를 엽니다.", "알람 전후 전압과 셀 ID를 기록합니다. 지그에 리노핀이 있다면 외부에서 보이는 오염을 확인합니다.", "셀 불량으로 단정하지 마세요. 셀 교체와 시험 재개는 LGES 권한자가 승인된 절차로 판단합니다. 원인이 불명확하거나 증상이 반복되면 PNE TOS로 접수하세요.", "에러코드, 셀 ID, 알람 전후 전압, 접점 상태", 20]}, "quick": [["연결이 끊겼는데 알람이 없어요.", "장비 전면의 SYS ON 표시와 UPS(무정전 전원장치) 표시를 배선이나 덮개를 열지 않고 확인하세요. 알람 화면을 볼 수 없으면 “알람 없음”이 아니라 “확인 불가”로 기록하세요.", "A01부터 확인"], ["연결이 끊기면서 알람이 떴어요.", "Pne CTS Pro의 시스템 로그에서 발생 시각과 화면의 알람명(OTP, OVP, CCC, CONTROL SMPS, 회로과열, EMG)을 확인한 뒤 같은 이름의 항목으로 가세요.", "B01부터 확인"], ["전압·전류·PCU·DROP VOLTAGE 알람이 떴어요.", "발생 채널의 시험결과 화면에서 작업로그를 열고, 에러코드와 발생 시각을 확인하세요. 전압·전류 이상은 같은 시점의 시험 단계와 측정값도 남기세요.", "C01부터 확인"], ["알람이 목록에 없거나 화면을 볼 수 없어요.", "임의로 장비를 다시 켜거나 설정을 바꾸지 마세요. 확인 가능한 화면, 발생 시각, 장비 ID와 영향 범위를 모아 현장 담당자에게 공유하고 필요 시 PNE TOS로 접수하세요.", "TOS 양식 보기"], ["PNE에서는 어떤 조치를 하나요?", "TOS로 접수하면 PNE 담당자가 분기별 점검 순서에 따라 원인을 확인하고 부품 교체·교정·재결선 등을 진행한 뒤 결과를 TOS에 회신합니다.", null], ["자체 확인과 재개는 어디까지 가능한가요?", "자체 확인은 승인된 외관 확인과 로그 수집이 기본입니다. 재체결·리셋·전원 복구·시험 재개는 권한자가 원인과 안전 상태를 확인하고 현장 절차에서 허용한 경우에만 진행하세요. 센서 우회, 안전 설정 변경, 내부 수리는 하지 마세요.", null], ["로그를 어떻게 찾나요?", "시스템 로그는 장비 전체의 기록이고, 채널 로그는 개별 시험 채널의 작업 기록입니다.", "로그 찾는 순서 보기"]], "logs": [["시스템 로그", "① 파일 탐색기에서 Program Files (x86) → Pne CTS Pro → Log로 이동합니다.\n② 최신 로그에서 알람 발생 시각 부근을 찾습니다. 최신 파일에 없으면 발생일에 해당하는 로그를 확인합니다.", "장비 ID, 시간, 알람 문구, 해당 로그 줄을 남기세요. OTP라면 VALUE NO도 남기세요."], ["채널 로그", "① 발생 채널의 시험결과 데이터를 엽니다(Analazer Pro, 원본 표기).\n② 우측 상단 작업로그를 엽니다.\n③ 에러코드와 발생 시각을 기록하고, 같은 시점의 결과 데이터를 확인합니다.", "채널, 에러코드, 시각을 남기세요. 전압·전류 이상이면 STEP과 측정값·단위를 함께 남기세요."], ["접수용 캡처", "알람 문구와 시각이 잘리지 않게 캡처하세요. 전압·전류 그래프를 첨부할 때는 알람 전후가 보이도록 하고, 현장 정보보안 절차를 따르세요.", "메뉴가 없거나 접속할 수 없으면 확인 불가 사유를 남기세요."], ["출처와 적용 범위", "대전LGES 알람 리스트 정리.xlsx, Sheet1 2~20행을 기준으로 구성했습니다. 고객용 확인 순서, 증빙 항목, 접수 양식은 안내를 위해 보완했습니다.", "설비별 메뉴 이름이 다르면 현장 매뉴얼을 우선하세요."]], "tos": [["제목", "[대전LGES] [장비 ID] / [알람명 또는 증상]", "[대전LGES] [CHG-EX01] / OTP로 연결 끊김"], ["발생 시각", "YYYY-MM-DD HH:MM", "2026-12-03 10:25"], ["장비·영향 범위", "장비 ID / 채널 또는 VALUE NO / 단일 채널·여러 채널·장비 전체·미확인", "CHG-EX01 / VALUE NO 03 / 다른 채널 영향 미확인"], ["알람·시험 상태", "알람명 또는 코드 / STEP / 시험 중·대기 중·미확인", "OTP / STEP 미확인 / 시험 중 연결 끊김"], ["확인 내용", "무엇을 확인했는지 / 화면에 나온 값·표시 / 재발 여부", "시스템 로그에서 OTP와 VALUE NO 03을 확인했습니다. 재가동하지 않았으며 재발 여부는 미확인입니다."], ["첨부", "알람 화면 / 관련 로그 / 결과 데이터 / 외부 표시 사진 중 확보한 자료", "OTP가 찍힌 시스템 로그와 화면 캡처를 첨부했습니다."], ["요청 사항", "PNE에 확인받고 싶은 사항을 적습니다.", "OTP 원인과 안전한 복구 가능 여부를 확인해 주세요."], ["PNE 문의", "서정우: cw.seo@wonik.com", "심우민: woomin@wonik.com"]]};
+const OUT={
+ L0:[['끊긴 시각 부근에 알람이 찍혀 있음','L1'],['로그에 알람 기록이 없음','A01'],['로그를 열 수 없거나 판단할 수 없음','hold']],
+ A01:[['반복해서 깜박임','tos'],['켜져 있음 또는 꺼져 있음 (깜박이지 않음)','A02'],['판단할 수 없음','hold']],
+ A02:[['이미 눌렀는데 반응이 없었음','tos'],['누르지 않았음 또는 반응이 있었음','A03'],['판단할 수 없음','hold']],
+ A03:[['적색등 또는 UPS ERROR 문구가 보임','tos'],['오류 표시가 없음','A04'],['판단할 수 없음','hold']],
+ A04:[['경고음이 남 (계속 또는 간헐)','tos'],['경고음이 없음','A05'],['판단할 수 없음','hold']],
+ A05:[['UPS 꺼짐 · 원인과 안전 상태가 확인됨','auth'],['UPS 꺼짐 · 원인이 불명확함','tos'],['UPS는 켜져 있는데 연결이 복구되지 않음','tos'],['판단할 수 없음','hold']],
+ B01:[['OTP 줄과 VALUE NO를 확인함','tos'],['로그에서 OTP 기록을 찾지 못함','hold']],
+ B02:[['OVP 기록과 발생 시각을 확인함','tos'],['로그에서 OVP 기록을 찾지 못함','hold']],
+ B03:[['CCC 기록을 확인함 (상태·전류 확인 여부와 관계없음)','tos'],['로그에서 CCC 기록을 찾지 못함','hold']],
+ B04:[['CONTROL SMPS 문구를 확인함','tos'],['로그에서 문구를 찾지 못함','hold']],
+ B05:[['팬 상태(동작·정지·미확인)를 기록함','tos']],
+ B06:[['EMG 버튼이 눌려 있음','auth'],['버튼이 눌려 있지 않음','tos'],['복귀 후에도 알람이 계속됨','tos']],
+ C01:[['CV CUT 구간의 기준값·결과값을 확인함','tos'],['구간이나 기준값을 찾지 못함','hold']],
+ C02:[['접점 외관 이상이 보임 (클립 빠짐·O링 들뜸·리노핀 오염)','auth'],['외관 이상이 없음','tos'],['조치 후에도 해결되지 않음','tos']],
+ C03:[['접점 헐거움·오염·부식이 보임','auth'],['이상이 보이지 않음','tos'],['조치 후에도 해결되지 않음','tos']],
+ C04:[['전류값과 다른 채널 영향을 기록함','tos'],['로그나 전류값을 찾지 못함','hold']],
+ C05:[['입력전압 에러가 맞음','tos'],['단자전압 에러였음','C06'],['출력 에러였음','C07']],
+ C06:[['단자전압 에러가 맞음','tos'],['입력전압 에러였음','C05'],['출력 에러였음','C07']],
+ C07:[['케이블 빠짐·헐거움이 보임','auth'],['외관 이상이 없음','tos'],['조치 후에도 해결되지 않음','tos']],
+ C08:[['원인이 확인됨 (셀 교체·시험 재개 검토)','auth'],['원인이 불명확하거나 증상이 반복됨','tos']]
+};
+const GROUP={A:['A01','A02','A03','A04','A05'],B:['B01','B02','B03','B04','B05','B06'],C:['C01','C02','C03','C04','C05','C06','C07','C08']};
+const GNAME={A:'연결 끊김 · 로그에 알람 없음',B:'시스템 로그 알람',C:'채널 작업로그 알람'};
+const GSRC={A:'장비 전면 표시등 · UPS 외부 표시 (로그에 알람이 없을 때)',B:'Pne CTS Pro 시스템 로그',C:'시험결과 화면의 채널 작업로그'};
+const SAFE='센서 우회, 안전 설정 변경, 내부 수리는 하지 마세요.';
+const contacts='<p class="mx-muted">WONIK PNE 담당자: 서정우(<a href="mailto:cw.seo@wonik.com">cw.seo@wonik.com</a>), 심우민(<a href="mailto:woomin@wonik.com">woomin@wonik.com</a>)</p>';
+const danger=/스모크|\b(?:smoke|venting|fire)\b|연기|탄\s*냄새|타는\s*냄새|불꽃|발화|화재|가스\s*(?:발생|감지|누출)|폭발|감전|셀\s*(?:발열|팽창|부풀)|누액|전해액\s*누출|심한\s*과열|안전\s*장치\s*해제/i;
+const K=c=>c?' '+String(c).split(' ').filter(Boolean).map(x=>'mx-k-'+x).join(' '):'';
+const B=(label,cmd,cls)=>`<button type="button" class="mx-btn${K(cls)}" data-q="${esc(cmd)}" data-ql="${esc(label)}">${esc(label)}</button>`;
+const btns=a=>`<div class="mx-actions">${a.filter(Boolean).map(x=>B(...x)).join('')}</div>`;
+const G=(label,id,cls)=>[label,'가이드 '+id,cls];
+const MENU=G('처음 증상 목록','열기','sub');
+const ALL=G('매트릭스 전체 보기','전체','sub');
+const wrap=(title,body,src='알람 조치 매트릭스')=>`<div class="card plain mx"><b class="mx-tag">대전LGES · 고객용 알람 점검 매트릭스</b><h3>${esc(title)}</h3>${body}<p class="mx-muted">출처: 대전LGES 충방전기 고객용 알람조치 가이드(검토본) · ${esc(src)}</p></div>`;
+const item=(label,txt,cls)=>`<div class="mx-item${cls?' '+cls:''}"><b>${esc(label)}</b><div>${esc(txt)}</div></div>`;
+const gOf=id=>id.charAt(0);
+const PNE={"L0": ["운전 PC 상태(C드라이브 저장 공간, 부팅·OS 이상)를 점검합니다. 저장 공간이 부족하면 정리를 안내하고, PC 불량이면 PC를 분리한 뒤 LGES 사내 PC A/S를 요청합니다.", "충방전기와 PC 사이의 통신 상태를 점검하고 재연결합니다.", "제어·통신 보드(ENO)를 점검하고, 불량이면 교체합니다.", "UPS 전원 공급 상태를 점검하고, 불량이면 UPS를 교체한 뒤 IP를 다시 설정합니다.", "정상 연결과 시험 동작을 확인한 뒤 점검 내용과 조치 결과를 TOS에 회신합니다."], "A01": ["SYS ON 표시등이 깜박이는 원인을 찾기 위해 제어 전원(CONTROL SMPS)과 제어·통신 보드(ENO)를 점검합니다.", "불량 부품을 교체하고 충방전기와 PC를 다시 연결합니다.", "표시등이 정상으로 켜지고 통신이 복구되었는지 확인한 뒤 TOS에 회신합니다."], "A02": ["SYS ON/OFF 버튼, 제어 전원(CONTROL SMPS), 제어·통신 보드(ENO)를 점검합니다.", "불량 부품을 교체하고 전원 투입과 통신 연결을 확인합니다.", "조치 결과를 TOS에 회신합니다."], "A03": ["UPS 출력과 배터리 상태를 점검합니다.", "UPS가 불량이면 같은 사양으로 교체하고 IP를 다시 설정합니다. 과거 BNT-1000AP와 KIN-1500RM을 교체한 사례가 있습니다.", "제어 전원이 안정적으로 공급되고 충방전기가 정상 연결되었는지 확인한 뒤 TOS에 회신합니다."], "A04": ["UPS 경고음 원인(배터리, 과부하, 입력 전원)을 점검합니다.", "UPS가 불량이면 교체하고 IP를 다시 설정합니다.", "경고음이 멈추고 정상 동작하는지 확인한 뒤 TOS에 회신합니다."], "A05": ["UPS가 꺼진 원인과 충방전기 제어 전원 상태를 점검합니다.", "UPS가 정상인데 연결이 안 되면 제어·통신 보드(ENO)와 운전 PC를 점검하고, 불량 부품을 교체합니다.", "정상 연결을 확인한 뒤 TOS에 회신합니다."], "B01": ["VALUE NO에 해당하는 채널의 온도선 배선과 접촉 상태를 점검하고, 단선이나 접촉 불량이면 다시 결선합니다.", "온도 측정값이 계속 비정상이면 온도모듈(I-7018 등)을 교체합니다.", "리노핀 등 지그 부품의 문제는 담당 업체(에이테크)로 이관합니다.", "온도가 정상으로 측정되는지 확인한 뒤 TOS에 회신합니다."], "B02": ["전압 보호(OVP) 설정과 안전조건을 확인하고, 설정 오류가 있으면 바로잡습니다.", "전압 센싱 배선과 악어클립 접촉 상태를 점검합니다. 과거에 클립이 다른 셀에 닿아 OVP가 발생한 사례가 있습니다.", "필요하면 전압 교정을 진행하고, 정상 출력을 확인한 뒤 TOS에 회신합니다."], "B03": ["대기 상태의 전류값과 전압·전류 정밀도를 측정하고, 오차가 있으면 교정합니다.", "인버터나 전류 센서(CS75-15 등)가 불량이면 교체합니다.", "CCC 안전조건이 해제되고 정상 동작하는지 확인한 뒤 TOS에 회신합니다."], "B04": ["제어 전원(CONTROL SMPS·Main SMPS) 출력 전압(5V·12V·24V)을 측정합니다.", "SMPS나 제어·통신 보드(ENO)가 불량이면 교체하고, 관련 배선 상태를 점검합니다.", "비상 상태가 해제되고 통신이 정상인지 확인한 뒤 TOS에 회신합니다."], "B05": ["냉각팬 동작과 방열 상태, 온도 센서를 점검합니다.", "팬이나 센서가 불량이면 교체하고, 안전조건 설정을 확인합니다.", "온도가 정상 범위로 유지되는지 확인한 뒤 TOS에 회신합니다."], "B06": ["EMG 스위치의 접점과 배선을 점검하고, 불량이면 스위치를 교체합니다.", "복귀 후에도 알람이 계속되면 함께 기록된 알람(OTP, CONTROL SMPS, 인버터 등)의 원인을 추가로 점검합니다.", "조치 결과를 TOS에 회신합니다."], "C01": ["해당 채널의 CV CUT 구간 전압 정밀도를 측정합니다.", "오차가 기준(2.5 mV)을 넘으면 전압 교정을 진행합니다.", "교정 후 오차 범위를 확인하고 TOS에 회신합니다."], "C02": ["전압 센싱 배선과 센싱핀, 지그 접점을 점검하고, 불량이면 다시 결선하거나 센싱핀을 교체합니다.", "리노핀 교체는 담당 업체(에이테크)로 이관합니다.", "장비 문제가 아니면 셀 교체나 재체결을 요청합니다. 채널보드가 불량이면 교체합니다.", "조치 결과를 TOS에 회신합니다."], "C03": ["전류 배선과 센싱 접점을 점검하고, 오배선이나 접촉 불량이면 다시 결선합니다.", "필요하면 전류 교정을 진행하고, 채널보드나 인버터가 불량이면 교체합니다.", "정상 출력을 확인한 뒤 TOS에 회신합니다."], "C04": ["해당 채널의 출력과 전류를 점검합니다.", "인버터, 채널보드, 퓨즈가 불량이면 교체합니다.", "10년 이상 사용해 부품이 단종된 노후 장비는 수리불가로 판정하고, 요청하시면 소견서를 보내 드립니다.", "조치 결과를 TOS에 회신합니다."], "C05": ["PCU 입력 전원과 퓨즈(FUSE)를 점검하고, 퓨즈가 불량이면 교체합니다. PCU 에러에서 가장 많은 조치 사례입니다.", "인버터를 점검하고, 필요하면 리셋하거나 교체합니다.", "정상 출력을 확인한 뒤 TOS에 회신합니다."], "C06": ["출력 단자 전압과 배선 상태를 측정합니다.", "채널보드나 메인보드 배선에 이상이 있으면 다시 결선하거나 교체하고, 필요하면 장비를 초기화합니다.", "정상 출력을 확인한 뒤 TOS에 회신합니다."], "C07": ["출력 배선, 퓨즈, 인버터를 점검합니다.", "불량 부품을 교체한 뒤 최대 출력 테스트로 정상 출력을 확인합니다.", "조치 결과를 TOS에 회신합니다."], "C08": ["전압 센싱 연결 상태와 지그 배선 극성을 확인하고, 잘못되어 있으면 바로잡습니다.", "장비 이상인지 셀 영향(저온 환경, 셀 상태 등)인지 판정해 알려 드립니다.", "LGES에서 요청하면 DROP VOLTAGE 안전조건을 조정합니다.", "조치 결과를 TOS에 회신합니다."], "L1": ["로그에 찍힌 알람별로 해당 부위를 점검합니다. 알람을 고르면 PNE 조치 내용이 함께 나옵니다."]};
+const PNE_COMMON='10년 이상 사용해 부품이 단종된 장비는 수리불가로 판정하고, 요청하시면 소견서를 보내 드립니다. 교체 부품과 조치 결과는 TOS에 회신합니다.';
+const pneItem=id=>PNE[id]?`<div class="mx-item mx-pne"><b>⑤ PNE에서 진행하는 조치</b><ol>${PNE[id].map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="mx-muted">2026년 1~11월 대전LGES 정산 기록의 PNE 조치 사례를 기준으로 정리했습니다. 현장 점검 결과에 따라 달라질 수 있습니다.</p></div>`:'';
+function pneAll(){
+ const sec=g=>`<div class="mx-gh">${g} · ${esc(GNAME[g])}</div>`+GROUP[g].map(id=>`<details class="mx-det"><summary>${id} · ${esc(D.rows[id][0])}</summary><ol class="mx-pl">${PNE[id].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`).join('');
+ return wrap('PNE에서 진행하는 조치 (분기별)',`<p>TOS로 접수하면 PNE 담당자가 아래 순서로 점검하고 조치합니다. 분기 이름을 누르면 조치 순서가 펼쳐집니다.</p>`+
+  `<div class="mx-gh">연결 끊김 · 로그 확인</div><details class="mx-det" open><summary>연결 끊김 공통</summary><ol class="mx-pl">${PNE.L0.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`+
+  sec('B')+sec('C')+sec('A')+`<p class="mx-muted">${esc(PNE_COMMON)}</p>`+contacts+btns([MENU,ALL]),'PNE 조치 기준 · 정산 기록');
+}
+
+const NODE={L0:'연결 끊김 · 시스템 로그 확인',L1:'연결 끊김 · 로그에 찍힌 알람 고르기'};
+function logStep(){
+ const outs=OUT.L0.map((o,i)=>G(o[0],`결과 L0 ${i}`,o[1]==='hold'?'sub':o[1]==='L1'?'go':''));
+ return wrap('연결이 끊겼어요 · 먼저 시스템 로그를 확인하세요',
+  path('L0')+item('① 어디서 확인하나요?',D.logs[0][1])+
+  item('② 무엇을 확인하나요?','연결이 끊긴 시각 부근에 알람명(OTP, OVP, CCC, CONTROL SMPS, 회로과열, EMG)이나 에러코드가 찍혀 있는지 확인합니다. 채널 시험 중이었다면 해당 채널의 작업로그에도 에러코드가 있는지 함께 봅니다.')+
+  `<div class="mx-q">③ 로그를 확인한 결과를 고르세요</div>`+btns(outs)+
+  `<p class="mx-muted">알람 화면이나 로그를 볼 수 없으면 “알람 없음”이 아니라 “확인 불가”로 기록하세요. 로그에 알람이 없을 때만 장비 표시등·UPS 외관 점검(A01~A05)으로 넘어갑니다.</p>`+
+  item('④ 접수할 때 남길 자료',D.logs[0][2],'ev')+pneItem('L0')+btns([G('로그 찾는 방법 자세히','시스템 로그','sub'),ALL,MENU]),
+  '빠른 시작 · 로그 확인 방법');
+}
+function alarmPick(){
+ const b6=GROUP.B.map(id=>B(`${id}  ${D.rows[id][0]}`,'가이드 '+id,'li'));
+ return wrap('로그에 찍힌 알람을 고르세요',
+  path('L1')+`<p>로그에 찍힌 알람명과 같은 항목을 누르세요. 해당 알람의 확인 위치, 확인 내용, 결과별 조치가 이어서 나옵니다.</p>`+
+  `<div class="mx-sub">시스템 로그 알람</div><div class="mx-list">${b6.join('')}</div>`+
+  `<div class="mx-sub">채널 작업로그 알람</div><div class="mx-list">${B('C01~C08  전압·전류·PCU·DROP VOLTAGE 알람','가이드 C','li')}</div>`+
+  `<div class="mx-sub">에러코드 번호가 찍혀 있으면</div><div class="mx-code"><input type="text" placeholder="예) 셀 413 / EMG 52" aria-label="알람 코드 번호 입력"><button type="button" class="mx-btn mx-k-go" data-mx-code>코드로 조치 찾기</button></div>`+
+  btns([G('목록에 없는 알람이 찍혀 있음','미확인 L1','sub'),G('로그 확인 단계로 돌아가기','L0','sub'),MENU]),
+  '빠른 시작 · 알람 조치 매트릭스');
+}
+function path(id){
+ if(id==='L0'||id==='L1'){const k=id==='L0'?0:1;const st=['시스템 로그 확인','알람 고르기','알람별 조치'];
+  return `<div class="mx-path"><span class="mx-pg">연결 끊김 · ${k+1}/3단계</span><ol class="mx-steps">${st.map((x,i)=>`<li class="${i<k?'mx-s-done':i===k?'mx-s-now':''}">${esc(x)}</li>`).join('')}</ol></div>`;}
+ const g=gOf(id),list=GROUP[g];
+ if(g!=='A')return `<div class="mx-path"><span class="mx-pg">${esc(GNAME[g])}</span><span class="mx-muted">확인 위치: ${esc(GSRC[g])}</span></div>`;
+ const k=list.indexOf(id);
+ return `<div class="mx-path"><span class="mx-pg">${esc(GNAME[g])} · ${k+1}/${list.length}단계</span><ol class="mx-steps"><li class="mx-s-done">로그 확인 · 알람 없음</li>${list.map((x,i)=>`<li class="${i<k?'mx-s-done':i===k?'mx-s-now':''}">${x} ${esc(D.rows[x][0].split(' / ').pop().trim())}</li>`).join('')}</ol></div>`;
+}
+function row(id){
+ const [title,where,what,action,evidence,orig]=D.rows[id];
+ const warn=(/^(C02|C03|C07|C08)$/.test(id)?'외관은 안전한 상태에서 육안으로만 확인하세요. 통전 중 접점·케이블을 만지거나 조이지 마세요.':'');
+ const outs=OUT[id].map((o,i)=>G(o[0],`결과 ${id} ${i}`,o[1]==='tos'?'tos':o[1]==='danger'?'bad':o[1]==='hold'?'sub':''));
+ const extra=[];
+ if(/^B0[1-6]$/.test(id))extra.push(G('시스템 로그 찾는 방법','시스템 로그','sub'));
+ if(/^C/.test(id))extra.push(G('채널 작업로그 찾는 방법','채널 로그','sub'));
+ return wrap(`${id} · ${title}`,
+  path(id)+(warn?`<p class="mx-warn">${esc(warn)}</p>`:'')+
+  item('① 어디서 확인하나요?',where)+item('② 무엇을 확인하나요?',what)+
+  `<div class="mx-q">③ 확인한 결과를 고르세요</div>`+btns(outs)+
+  `<details class="mx-det"><summary>결과별 조치 원문 보기</summary><div>${esc(action)}</div></details>`+
+  item('④ 접수할 때 남길 자료',evidence,'ev')+pneItem(id)+btns([...extra,...(id==='A01'?[G('로그 확인 단계로 돌아가기','L0','sub')]:[]),ALL,MENU]),
+  `알람 조치 매트릭스 ${id} · 원문 ${orig}행`);
+}
+function result(id,k){
+ const o=OUT[id]&&OUT[id][k];if(!o)return null;const [label,to]=o;
+ if(D.rows[to])return row(to);
+ if(to==='L1')return alarmPick();
+ if(to==='tos')return tosCard(id,label);
+ if(to==='hold')return hold(id,label);
+ if(to==='auth')return wrap('LGES 권한자 확인 후 진행하세요',
+  path(id)+item('확인 결과',`${id} ${D.rows[id][0]} → ${label}`)+item('다음 행동 (원문)',D.rows[id][3])+
+  `<p class="mx-warn">재체결·리셋·전원 복구·시험 재개는 권한자가 원인과 안전 상태를 확인하고 현장 절차에서 허용한 경우에만 진행합니다. ${esc(SAFE)}</p>`+
+  item('남길 자료',D.rows[id][4],'ev')+pneItem(id).replace('⑤ PNE에서 진행하는 조치','해결되지 않아 TOS로 접수하면 PNE에서 진행하는 조치')+btns([G('조치 후에도 해결되지 않음 → TOS 접수',`접수 ${id}`,'tos'),G(`${id} 다시 보기`,id,'sub'),MENU]),
+  `알람 조치 매트릭스 ${id}`);
+ return null;
+}
+function tosCard(id,label){
+ const r=D.rows[id];
+ const v=D.tos.slice(0,7).map(x=>x[1]);
+ if(r){v[0]=v[0].replace('[알람명 또는 증상]',r[0]);v[4]=`${id} ${r[0]} 확인 — ${label||'(확인 결과 기재)'} / 화면에 나온 값·표시 / 재발 여부`;v[5]=r[4]+' 중 확보한 자료';v[6]=`${r[0]} 원인 점검과 조치를 요청합니다.`;}
+ const str=D.tos.slice(0,7).map((x,i)=>`${x[0]}: ${v[i]}`).join('\n');
+ return wrap('PNE TOS로 접수하세요',(r?path(id)+item('확인 결과',`${id} ${r[0]} → ${label||'TOS 접수'}`):'')+
+  `<p>아래 양식을 복사해 붙여 넣고, 대괄호 부분을 실제 확인한 내용으로 바꿔 주세요. 확인하지 못한 항목은 “미확인”으로 적습니다.</p><textarea class="mx-copytext" aria-label="TOS 접수 양식" readonly rows="9">${esc(str)}</textarea><div class="mx-actions"><button type="button" class="mx-btn mx-k-tos" data-mx-copy>양식 복사</button><button type="button" class="mx-btn" data-tos>TOS 접수 안내</button></div><p class="mx-muted" role="status"></p>`+
+  `<details class="mx-det"><summary>작성 예시 보기</summary><div>${esc(D.tos.slice(0,7).map(x=>x[0]+': '+x[2]).join('\n'))}</div></details>`+(r?pneItem(id).replace('⑤ PNE에서 진행하는 조치','접수 후 PNE에서 진행하는 조치'):'')+contacts+btns([r?G(`${id} 다시 보기`,id,'sub'):null,MENU]),'TOS 접수 예시');
+}
+function hold(id,label){
+ const r=D.rows[id];
+ const ln=!r&&NODE[id];
+ return wrap('“확인 불가”로 기록하세요',(r?path(id)+item('확인 결과',`${id} ${r[0]} → ${label||'판단할 수 없음'}`):ln?path(id)+item('확인 결과',`${NODE[id]} → ${label||'판단할 수 없음'}`):'')+
+  `<p>판단할 수 없는 상태를 정상이나 “알람 없음”으로 간주하지 마세요.</p>`+item('이렇게 하세요',D.quick[3][1])+item('로그를 볼 수 없을 때',D.logs[0][0]&&D.logs[2]?D.logs[2][2]:'확인 불가 사유를 남기세요.')+
+  btns([G('확인 불가로 TOS 접수','접수'+(r?' '+id:''),'tos'),G('로그 찾는 방법','로그','sub'),MENU]),'빠른 시작');
+}
+function scope(){
+ return wrap('자체 확인과 재개는 어디까지 가능한가요?',item('원칙',D.quick[5][1])+
+  `<div class="mx-grid"><div class="mx-g-ok"><b>고객이 할 수 있는 것</b><div>· 덮개를 열지 않는 외관 확인 (표시등, UPS 표시, EMG 버튼, 팬 회전 여부)<br>· 시스템 로그·채널 작업로그 확인과 캡처<br>· 확인 결과를 TOS에 기록</div></div><div class="mx-g-no"><b>권한자 승인 후에만</b><div>· 재체결, 리셋, 전원 복구, 시험 재개</div></div><div class="mx-g-ban"><b>하지 마세요</b><div>· ${esc(SAFE.replace(/하지 마세요\.$/,'').replace(/, /g,'<br>· '))}<br>· 확인 목적의 버튼 반복 조작·시험 재현</div></div></div>`+
+  btns([G('증상부터 점검 시작','열기'),ALL]),'빠른 시작 · 자체 확인 범위');
+}
+const QB=[G('시스템 로그부터 확인','L0'),G('로그에 찍힌 알람 고르기','L1'),G('채널 작업로그 알람 고르기','C'),G('TOS 접수 양식','접수','tos'),G('PNE 조치 내용 보기','pne'),G('자체 확인 범위 보기','범위','sub'),G('로그 찾는 순서','로그','sub')];
+function start(kind){
+ if(kind){const list=GROUP[kind];
+  return wrap(kind==='B'?'시스템 로그에 찍힌 알람명을 고르세요':'채널 작업로그에 나온 알람을 고르세요',
+   `<p>${esc(D.quick[kind==='B'?1:2][1])}</p>`+`<div class="mx-list">${list.map(id=>B(`${id}  ${D.rows[id][0]}`,'가이드 '+id,'li')).join('')}</div>`+
+   btns([G(kind==='B'?'시스템 로그 찾는 방법':'채널 작업로그 찾는 방법',kind==='B'?'시스템 로그':'채널 로그','sub'),G('목록에 없거나 확인할 수 없음','미확인','sub'),MENU]),'빠른 시작');}
+ return wrap('지금 어떤 상황인가요?',`<p>화면에 보이는 증상을 고르면 <b>① 어디서 → ② 무엇을 확인 → ③ 결과 선택 → 다음 확인</b> 순서로 안내합니다.</p>`+
+  `<div class="mx-list">${B('연결이 끊겼어요 (알람이 있는지 모를 때도 여기부터)','가이드 L0','li go')}${D.quick.map((q,i)=>i>0&&QB[i]?B(q[0],QB[i][1],'li'):'').join('')}</div>`+
+  `<p class="mx-muted">연결이 끊기면 먼저 시스템 로그에서 알람을 확인하고, 로그에 알람이 없을 때만 SYS ON 표시등과 UPS를 외관으로 점검합니다.</p>`+btns([ALL]),'빠른 시작');
+}
+function overview(){
+ const sec=g=>`<div class="mx-gh">${g} · ${esc(GNAME[g])} <span class="mx-muted">(${esc(GSRC[g])})</span></div>`+(g==='A'?`<p class="mx-muted">시스템 로그에 알람이 없을 때만 A01부터 순서대로 확인합니다.</p>`:'')+
+  `<div class="mx-tbl">${GROUP[g].map(id=>{const r=D.rows[id];return `<button type="button" class="mx-row" data-q="가이드 ${id}" data-ql="${esc(id+' '+r[0])}"><span class="mx-c-id">${id}</span><span class="mx-c-t">${esc(r[0])}</span><span class="mx-c-w">${esc(r[1])}</span><span class="mx-c-a">${esc(r[3])}</span></button>`;}).join('')}</div>`;
+ const lrow=(id,t,w,a)=>`<button type="button" class="mx-row" data-q="가이드 ${id}" data-ql="${esc(t)}"><span class="mx-c-id">${id==='L0'?'1':'2'}</span><span class="mx-c-t">${esc(t)}</span><span class="mx-c-w">${esc(w)}</span><span class="mx-c-a">${esc(a)}</span></button>`;
+ const lsec=`<div class="mx-gh">연결 끊김 · 시작 순서 <span class="mx-muted">(로그 먼저 확인)</span></div><div class="mx-tbl">`+lrow('L0','연결 끊김 · 시스템 로그 확인','Pne CTS Pro → Log, 끊긴 시각 부근','알람이 있으면 2단계, 알람이 없으면 A01')+lrow('L1','로그에 찍힌 알람 고르기','로그의 알람명 또는 에러코드','B01~B06 · C01~C08 · 코드 번호 검색')+`</div>`;
+ return wrap('알람 조치 매트릭스 전체 (19개 분기)',`<div class="mx-thead"><span>ID</span><span>증상</span><span>① 어디서 확인</span><span>결과에 따른 다음 행동</span></div>`+lsec+sec('B')+sec('C')+sec('A')+btns([MENU]),'알람 조치 매트릭스 전체');
+}
+function logs(id){
+ const rows=D.logs.filter(([k],i)=>id==='로그'||i>1||k===id);
+ return wrap(id==='로그'?'로그 찾는 순서':id+' 찾는 순서',`<p class="mx-muted">알람이 사라졌더라도 확보 가능한 화면과 기록은 보존합니다. 메뉴에 접근할 수 없으면 “로그 확인 불가”로 표시합니다.</p>`+
+  rows.map(([k,v,e])=>item(k,v)+item('남길 자료',e,'ev')).join('')+btns([G('시스템 로그 알람 고르기','B'),G('채널 작업로그 알람 고르기','C'),MENU]),'로그 확인 방법');
+}
+const PROC=/교체|탈거|장착|분해|조립|\btest\b|테스트|시운전|교정\s*(?:방법|절차)|설정\s*(?:방법|변경\s*방법)|매뉴얼|절차서|사양|스펙|단가|가격/i;
+function pick(q){
+ const n=String(q).normalize('NFKC').toLowerCase().trim(), s=n.replace(/[\s_·\-]/g,'');
+ let m=n.match(/^가이드\s+결과\s+([abc]0[1-8]|l0)\s+(\d)$/i);if(m)return {r:m[1].toUpperCase(),k:+m[2]};
+ m=n.match(/^가이드\s+(열기|전체|범위|위험|pne|로그|시스템 로그|채널 로그|l[01]|[abc]|[abc]0[1-8]|접수(?: [abc]0[1-8]| l[01])?|미확인(?: [abc]0[1-8]| l[01])?)$/i);
+ if(m){const v=m[1].replace(/\bl([01])$/i,'L$1').replace(/[abc](?:0[1-8])?/i,x=>x.toUpperCase());if(v==='L0'||v==='L1')return v;return D.rows[v]||GROUP[v]||!/^[ABC]/.test(v)?v:null;}
+ m=n.match(/^([abc]0[1-8])$/i);if(m&&D.rows[m[1].toUpperCase()])return m[1].toUpperCase();
+  if(/(?:^|\s)(?:팩|pack)(?:\s|$)|팩\s*(?:알람|장비|충방전)|pack\s*alarm/i.test(n))return null;
+ if(/(?:tos|토스)\s*(?:접수\s*번호|신고\s*번호|번호)?\s*[:#]?\s*\d|접수\s*(?:내역|번호)|신고자|요청자/.test(n))return null;
+ if(/(?:고객용|알람\s*조치|점검)\s*(?:가이드|매트릭스)|조치\s*매트릭스|점검\s*순서/.test(n))return /전체|목록|표/.test(n)?'전체':'열기';
+ if(/(?:자체\s*(?:확인|조치|점검)|어디까지)|(?:리셋|재가동|재기동|재시작|재개|다시\s*켜|전원\s*복구|재체결).{0,12}(?:해도|되나|돼요|될까|되요|가능|괜찮)/.test(n))return '범위';
+ if(/(?:tos|토스|고장)?\s*접수\s*(?:양식|예시|방법|서식)/.test(n))return '접수';
+ if(/(?:pne|피엔이|원익).{0,12}(?:조치|무엇|뭐|어떤|어떻게|진행|처리)|접수\s*(?:하면|후).{0,12}(?:조치|진행|어떻게)/.test(n)&&!/[abc]0[1-8]/i.test(n))return 'pne';
+ if(/로그.{0,12}(?:알람|기록|에러).{0,8}(?:없|안\s*(?:찍|나|보))|로그에도\s*(?:알람)?\s*(?:없|안)/.test(n))return 'A01';
+ if(/로그/.test(n)&&(/어디\s*(?:서|에)|어떻게|확인\s*방법|보는\s*(?:법|방법)|여는\s*(?:법|방법)|위치|찾는|경로|^(?:시스템|채널|작업)\s*로그$/.test(n)))return /채널|작업/.test(n)?'채널 로그':/시스템/.test(n)?'시스템 로그':'로그';
+ if(PROC.test(n))return null;
+ if(/cvfault|cv폴트/.test(s)){
+  if(/아님|아닌|없음|아니/.test(s))return /전류/.test(n)?'C04':/전압/.test(n)?'C02':'C';
+  return /전류/.test(n)&&!/전압/.test(n)?'C03':/전압/.test(n)&&!/전류/.test(n)?'C01':'CV';
+ }
+ if(/dropvoltage|전압강하|드롭볼티지/.test(s))return 'C08';
+ if(/pcu/.test(s)){if(/입력전압/.test(s))return 'C05';if(/단자전압/.test(s))return 'C06';if(/출력/.test(s))return 'C07';if(/알람|에러|오류|이상|떴|떠/.test(n))return 'PCU';}
+ if(/\botp\b|온도\s*보호/.test(n))return 'B01';
+ if(/\bovp\b|전압\s*보호/.test(n))return 'B02';
+ if(/\bccc\b|대기.{0,12}전류\s*이상/.test(n))return 'B03';
+ if(/controlsmps|컨트롤smps/.test(s))return 'B04';
+ if(/회로\s*과열/.test(n))return 'B05';
+ if(/\bemg\b|비상\s*정지|비상\s*스위치/.test(n))return 'B06';
+ if(/ups|무정전/.test(n)){
+  if(/(?:오류|error|에러|적색|빨간|경고음|소리|부저).{0,8}(?:없|안\s*(?:보|나|들))/.test(n))return /경고음|소리|부저/.test(n)?'A05':'A04';
+  if(/오류|error|에러|적색|빨간/.test(n))return 'A03';
+  if(/경고음|삐삐|삑삑|부저|알람음|소리/.test(n))return 'A04';
+  if(/꺼[졌짐져]|전원\s*(?:off|안|꺼)|정전/.test(n))return 'A05';
+  return 'A03';
+ }
+ if(/sys\s*on/.test(n)&&/무반응|반응\s*(?:없|이\s*없)|변화\s*없|안\s*(?:켜|눌)/.test(n))return 'A02';
+ if(/sys\s*on/.test(n))return 'A01';
+ if(/연결|통신|접속/.test(n)&&/끊|단절|두절|먹통|불가|안\s*(?:돼|되)|안\s*잡|실패|disconnect/.test(n)){
+  if(/로그.{0,12}(?:알람|기록|에러).{0,8}(?:없|안\s*(?:찍|나|보))|로그에도\s*(?:없|안)/.test(n))return 'A01';
+  return /알람.{0,6}(?:떴|발생|뜨|나왔|있|찍)/.test(n)&&!/알람.{0,6}(?:없|안)/.test(n)?'L1':'L0';}
+ if(/전압\s*이상|전류\s*이상/.test(n)&&!/교정|설정/.test(n))return /전압/.test(n)&&/전류/.test(n)?'C':/전압/.test(n)?'전압':'전류';
+ if(/알람.{0,8}(?:목록에\s*없|확인\s*불가)|화면.{0,6}(?:볼\s*수\s*없|못\s*보|안\s*보)|확인\s*불가/.test(n))return '미확인';
+ return null;
+}
+function answer(q){const id=pick(q);if(!id)return null;
+ if(typeof id==='object')return result(id.r,id.k);
+ if(D.rows[id])return row(id);
+ if(id==='L0')return logStep();if(id==='L1')return alarmPick();
+ if(id==='위험')return start();
+ if(id==='pne')return pneAll();
+ if(id==='열기')return start();if(id==='전체')return overview();if(id==='범위')return scope();
+ if(id==='A')return row('A01');if(GROUP[id])return start(id);
+ if(id.startsWith('접수'))return tosCard(id.split(' ')[1]);if(id.startsWith('미확인'))return hold(id.split(' ')[1],id.endsWith('L1')?'목록에 없는 알람이 찍혀 있음':'');
+ if(id.includes('로그'))return logs(id);
+ const choices={CV:['C01','C03'],PCU:['C05','C06','C07'],'전압':['C01','C02'],'전류':['C03','C04']};
+ return wrap('작업로그에 나온 알람을 골라 주세요',`<p>${id==='PCU'?'작업로그의 PCU 에러명이 입력전압, 단자전압, 출력 중 무엇인지 확인해 주세요.':'작업로그에 CV FAULT가 표시되었는지, 전압·전류 중 어느 값에 이상이 있었는지 먼저 확인해 주세요.'}</p>`+
+  `<div class="mx-list">${choices[id].map(x=>B(`${x}  ${D.rows[x][0]}`,'가이드 '+x,'li')).join('')}</div>`+btns([G('채널 작업로그 찾는 방법','채널 로그','sub'),G('판단할 수 없음','미확인','sub'),MENU]),'알람 조치 매트릭스');
+}
+return {pick,answer,danger};
+})();
+
 function reply(q){
  q=String(q||'').trim();const n=norm(q);
  if(codeQuestion(q) && !/7018z|dcon/i.test(q))return ARENDER(ENG.ask(q),q);
+ const matrix=MATRIX.answer(q);if(matrix)return matrix;
  const c=chatCase(q);if(c)return c;
  const a=ENG.ask(q);
- if(urgent.test(n)){const s=ENG.search(q,null);return '<div class="card plain fade urgent"><div><h3>안전 확인이 먼저예요</h3><p>시험을 계속하거나 설비를 다시 가동하지 마세요. 설비에 다가가거나 분해하지 말고, 현장 SOP에 따라 안전을 확보한 뒤 즉시 현장 담당자에게 알리세요.</p></div></div>'+(s.res.length?'<div style="margin-top:12px">'+ARENDER(a,q)+'</div>':'');}
+
  if(a.type==='nopack')return ARENDER(a,q);
  const replacement=pneReplacementReply(q);if(replacement)return replacement;
  if(MFULL.isProc(q)){const full=MFULL.answer(q,'strong');if(full)return full;}
@@ -1701,7 +1994,7 @@ $('st-review').addEventListener('change',e=>{const k=e.target.dataset.k,i=Number
  document.addEventListener('click',function(e){var t=e.target;
   var d=t.closest&&t.closest('[data-rdel]');if(d){e.stopPropagation();var a=list();a.splice(+d.getAttribute('data-rdel'),1);save(a);draw();return;}
   if(t.closest&&t.closest('[data-rclr]')){e.stopPropagation();save([]);draw();return;}
-  var b=t.closest&&t.closest('[data-q]');if(b&&!b.closest('#recent'))push(b.getAttribute('data-q'));
+  var b=t.closest&&t.closest('[data-q]');if(b&&!b.closest('#recent')&&!/^가이드\s/.test(b.getAttribute('data-q')||''))push(b.getAttribute('data-q'));
  },true);
  /* 글자 크기 */
  var root=document.documentElement,fb=document.getElementById('fsbtn');
