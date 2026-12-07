@@ -1063,7 +1063,54 @@ html.th-d .v5-ok{background:#12301F;color:#7BD8A3}html.th-d .v5-info{background:
 @media (max-width:860px){.v5-bar button{min-height:46px;font-size:15px}.v5-now b{font-size:1.08em}}
 @media print{.v5-bar,.v5-pop{display:none!important}.v5-fold{border:0}.v5-fold>*{display:block}}
 </style>
-</head><body>
+<style id="pic-css">
+.pic-i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--s-bg);color:var(--s);margin-top:-3px}
+.pic-i svg,.pic-big svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pic-i.t-hw,.pic-big.t-hw{background:var(--a-bg);color:var(--a)}.pic-i.t-sw,.pic-big.t-sw{background:var(--b-bg);color:var(--b)}
+.pic-i.t-bad,.pic-big.t-bad{background:var(--r-bg);color:var(--r)}.pic-i.t-tos,.pic-big.t-tos{background:var(--brand-50);color:var(--brand)}
+.pic-i.t-ok,.pic-big.t-ok{background:var(--g-bg);color:var(--g)}
+.mx-cl li .pic-i{width:26px;height:26px;margin-top:0}
+.v5-now.has-pic{display:grid;grid-template-columns:52px 1fr;column-gap:12px;align-items:start}
+.v5-now.has-pic>*:not(.pic-big){grid-column:2}
+.pic-big{grid-column:1;grid-row:1/span 4;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--s-bg);color:var(--s)}
+.pic-box{margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.pic-box>summary{cursor:pointer;padding:10px 12px;font-size:13.5px;font-weight:700;color:var(--ink2);list-style:none;display:flex;align-items:center;gap:8px}
+.pic-box>summary::-webkit-details-marker{display:none}
+.pic-box>summary:before{content:'';width:8px;height:8px;border-right:2px solid var(--ink4);border-bottom:2px solid var(--ink4);transform:rotate(-45deg);transition:transform .15s;flex:none}
+.pic-box[open]>summary:before{transform:rotate(45deg)}
+.pic-box>summary small{font-weight:500;color:var(--ink4);margin-left:auto}
+.pic-hd{padding:10px 12px 0;font-size:13px;font-weight:800;color:var(--ink2)}
+.pic-svg{display:block;width:100%;height:auto;cursor:zoom-in;background:var(--bg)}
+.pic-svg text{font-family:var(--font);letter-spacing:-.01em}
+.pic-lg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 12px 4px;font-size:13px;color:var(--ink2)}
+.pic-lg span{display:inline-flex;align-items:center;gap:6px}
+.pic-lg em{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;flex:none}
+.pic-note{padding:2px 12px 10px;font-size:11.5px;color:var(--ink4)}
+.pic-ok{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.pic-ok .pic-big{grid-row:auto;width:56px;height:56px}
+/* 그림 색 */
+.pz-line{stroke:var(--ink4);stroke-width:1.5;fill:none}
+.pz-body{fill:var(--card);stroke:var(--ink3);stroke-width:1.6}
+.pz-soft{fill:var(--line2);stroke:var(--line)}
+.pz-dark{fill:#344054}.pz-scr{fill:#1D2939}
+.pz-txt{fill:var(--ink3);font-size:9px;font-weight:700}
+.pz-wtxt{fill:#fff;font-size:9px;font-weight:700}
+.pz-dim{opacity:.32}
+.pz-hl{fill:none;stroke:var(--brand);stroke-width:3;stroke-dasharray:7 5}
+.pz-hlf{fill:var(--brand);opacity:.08}
+.pz-bd{fill:var(--brand)}.pz-bdt{fill:#fff;font-size:12px;font-weight:800}
+.pz-row{fill:var(--line2)}.pz-rowh{fill:var(--brand-100)}
+.pz-wtt{fill:var(--ink2);font-size:10px;font-weight:600}
+.th-d .pz-scr{fill:#0C111D}
+/* 확대 */
+.pic-zoom{position:fixed;inset:0;z-index:99;background:rgba(16,24,40,.82);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.pic-zoom.show{display:flex}
+.pic-zoom .pz-in{background:var(--card);border-radius:14px;max-width:1100px;width:100%;max-height:92vh;overflow:auto}
+.pic-zoom .pz-in .pic-svg{cursor:zoom-out}
+.pic-zoom .pz-cl{display:block;margin:0 0 0 auto;padding:10px 14px;font-weight:700;color:var(--ink2)}
+.pic-guide .pic-box{margin:10px 0 0}
+@media print{.pic-box{break-inside:avoid}.pic-box:not([open])>*:not(summary){display:block}}
+</style></head><body>
 <div class="app">
 <header class="top">
  <div class="brand" data-home><div class="logo">LGES</div><div><b>알람 조치 도우미</b><small>대전LGES 충·방전기</small></div></div>
@@ -2863,6 +2910,256 @@ try{
  });
  document.addEventListener('keydown',function(e){if(e.key==='Escape')pop.classList.remove('show');});
 }catch(err){if(window.console)console.warn('v5 ui',err);}
+})();
+</script>
+<script id="pic-js">
+(function(){
+'use strict';
+if(typeof document==='undefined')return;
+function E(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- 1) 단계 아이콘 ---------- */
+var IC={
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ lamp:'<circle cx="12" cy="10" r="5"/><path d="M9.5 18h5M10 21h4M12 2v1.5M4.2 4.6l1.1 1M19.8 4.6l-1.1 1"/>',
+ power:'<path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',
+ reset:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+ cable:'<path d="M7 3v5M11 3v5"/><rect x="5" y="8" width="8" height="5" rx="1"/><path d="M9 13v3a4 4 0 0 0 4 4h7"/>',
+ pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h6M7 11h9"/>',
+ cell:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M10 2h4v3M12.5 9l-2 4h3l-2 4"/>',
+ temp:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>',
+ fan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.4"/><path d="M12 10.6c0-3 .8-5 2.8-5s1 4-2.8 5M13.4 12c3 0 5 .8 5 2.8s-4 1-5-2.8M12 13.4c0 3-.8 5-2.8 5s-1-4 2.8-5M10.6 12c-3 0-5-.8-5-2.8s4-1 5 2.8"/>',
+ volt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ part:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ tos:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+ wait:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ stop:'<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M8 12h8"/>',
+ emg:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>',
+ ups:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8v4H8zM9 15h.01M12 15h.01M15 15h.01"/>',
+ photo:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.5L16 9.5"/>'
+};
+var RULE=[
+ [/EMG|비상\s*정지/i,'emg','bad'],[/UPS/i,'ups','hw'],[/표시등|램프|LED|깜박|깜빡/i,'lamp','hw'],
+ [/팬|FAN|냉각|환기/i,'fan','hw'],[/Editor|CTSMon|MonPro|HW\s*Fault|프로그램|스케줄|안전조건|설정\s*값|값\s*확인/i,'pc','sw'],[/온도|과열|OTP/i,'temp','hw'],[/사진|캡처|영상|촬영/,'photo','sw'],
+ [/퓨즈|FUSE|교체|SMPS|ENO|보드|PCB|인버터|IGBT|탈거|장착/i,'part','hw'],
+ [/셀|지그|클립|리노핀|프로브|O링|체결/i,'cell','hw'],[/케이블|통신|LAN|랜선|커넥터|배선|연결/i,'cable','hw'],
+ [/리셋|재시작|재부팅|초기화|재실행|다시 시작/,'reset','sw'],[/전원|ON\/OFF|켜|끄|차단기|투입/i,'power','hw'],
+ [/전압|전류|OVP|OCP|측정/i,'volt','sw'],[/로그|프로그램|PC|화면|스케줄|설정|소프트웨어|CTS|Anal/i,'pc','sw'],
+ [/TOS|접수|문의|담당자|연락/i,'tos','tos'],[/대기|기다|분 후|잠시/,'wait',''],[/하지 마|금지|멈추|멈춘|정지|중지/,'stop','bad']
+];
+function pickIcon(t){t=String(t||'');for(var i=0;i<RULE.length;i++)if(RULE[i][0].test(t))return {k:RULE[i][1],t:RULE[i][2]};return {k:'eye',t:''};}
+function icon(k,cls,tone,label){return '<span class="'+cls+(tone?' t-'+tone:'')+'" aria-hidden="true" title="'+E(label||'')+'"><svg viewBox="0 0 24 24">'+(IC[k]||IC.eye)+'</svg></span>';}
+var ICN={eye:'확인',lamp:'표시등',power:'전원',reset:'다시 시작',cable:'케이블·통신',pc:'PC·프로그램',cell:'셀·지그',temp:'온도',fan:'팬',volt:'전압·전류',part:'부품',tos:'접수·문의',wait:'대기',stop:'멈춤·금지',emg:'비상정지',ups:'UPS',photo:'사진·캡처',ok:'완료'};
+
+/* ---------- 2) 장비 위치 그림 ---------- */
+var Z={
+ log:{b:[16,30,164,130],l:'운전 PC · 시스템 로그',p:'pc'},
+ chlog:{b:[16,30,164,130],l:'운전 PC · 채널 작업로그',p:'pc'},
+ pc:{b:[16,30,164,130],l:'운전 PC (CTS Pro · Analazer Pro)',p:'pc'},
+ lamp:{b:[219,88,40,44],l:'전면 SYS ON 표시등',p:'lamp'},
+ button:{b:[262,88,42,44],l:'전면 SYS ON/OFF 버튼',p:'btn'},
+ panel:{b:[214,84,164,46],l:'전면 전원·상태 표시',p:'panel'},
+ emg:{b:[329,81,44,44],l:'EMG 비상정지 버튼',p:'emg'},
+ fan:{b:[268,34,54,46],l:'외함 팬 (덮개는 열지 않음)',p:'fan'},
+ ups:{b:[46,180,100,98],l:'UPS 표시창·표시등',p:'ups'},
+ upsSnd:{b:[46,180,128,98],l:'UPS 경고음(부저)',p:'ups'},
+ upsPwr:{b:[46,180,100,98],l:'UPS 전원 표시등',p:'ups'},
+ jig:{b:[476,114,158,104],l:'셀 지그 · 체결 상태',p:'jig'},
+ clip:{b:[476,114,158,104],l:'셀 지그 · 전압센싱 클립 · O링',p:'jig'},
+ pin:{b:[476,114,158,104],l:'셀 지그 · 리노핀 · 전류 접점',p:'jig'},
+ cable:{b:[384,160,100,76],l:'전류 케이블 (만지지 말고 눈으로만)',p:'cable'}
+};
+function screen(k){
+ if(k==='log')return '<rect x="36" y="48" width="124" height="12" rx="2" fill="#F9DCE6"/><text x="40" y="57" fill="#A50034" font-size="7.5" font-weight="700">Pne CTS Pro › Log</text>'+
+  [0,1,2,3].map(function(i){return '<rect x="38" y="'+(66+i*14)+'" width="8" height="7" rx="1" fill="#FDB022"/><rect x="50" y="'+(67+i*14)+'" width="'+(i?70:96)+'" height="5" rx="2" fill="'+(i?'#475467':'#F04438')+'"/>';}).join('');
+ if(k==='chlog')return '<polyline points="38,112 56,104 74,96 92,92 110,90 120,108 128,90 158,88" fill="none" stroke="#2E90FA" stroke-width="2"/><rect x="124" y="48" width="36" height="11" rx="2" fill="#A50034"/><text x="128" y="56.5" fill="#fff" font-size="7" font-weight="700">작업로그</text><rect x="38" y="64" width="40" height="5" rx="2" fill="#475467"/>';
+ return '<rect x="38" y="50" width="70" height="6" rx="2" fill="#475467"/><rect x="38" y="62" width="110" height="5" rx="2" fill="#344054"/><rect x="38" y="72" width="96" height="5" rx="2" fill="#344054"/><rect x="38" y="82" width="104" height="5" rx="2" fill="#344054"/>';
+}
+function scene(keys,opt){
+ opt=opt||{};keys=keys||[];
+ var all=opt.all, act={};keys.forEach(function(k){if(Z[k])act[Z[k].p]=1;});
+ var scr=keys.indexOf('chlog')>=0?'chlog':keys.indexOf('log')>=0?'log':'';
+ function g(p,body){return '<g'+(!all&&keys.length&&!act[p]?' class="pz-dim"':'')+'>'+body+'</g>';}
+ var snd=keys.indexOf('upsSnd')>=0;
+ var h='<svg class="pic-svg" viewBox="0 0 640 292" role="img" aria-label="'+E(opt.aria||'충방전기 주변 확인 위치 그림')+'">';
+ h+='<line class="pz-line" x1="8" y1="280" x2="632" y2="280"/>';
+ /* 책상 + PC */
+ h+='<rect class="pz-soft" x="10" y="162" width="178" height="8" rx="2"/><rect class="pz-soft" x="18" y="170" width="6" height="110"/><rect class="pz-soft" x="174" y="170" width="6" height="110"/>';
+ h+=g('pc','<rect class="pz-dark" x="26" y="38" width="144" height="102" rx="6"/><rect class="pz-scr" x="32" y="44" width="132" height="86" rx="2"/>'+screen(scr)+'<rect class="pz-dark" x="90" y="140" width="16" height="13"/><rect class="pz-dark" x="72" y="152" width="52" height="6" rx="2"/><rect class="pz-soft" x="128" y="154" width="46" height="7" rx="2"/><text class="pz-txt" x="98" y="26" text-anchor="middle">운전 PC</text>');
+ /* UPS */
+ h+=g('ups','<rect class="pz-body" x="56" y="190" width="80" height="86" rx="6"/><rect x="66" y="200" width="42" height="18" rx="2" fill="#12B76A" opacity=".85"/><text x="87" y="212.5" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">'+(keys.indexOf('ups')>=0?'ERROR':'100%')+'</text><circle cx="122" cy="209" r="5" fill="'+(keys.indexOf('ups')>=0?'#F04438':keys.indexOf('upsPwr')>=0?'#98A2B3':'#12B76A')+'"/>'+
+  [0,1,2,3,4].map(function(i){return '<circle cx="'+(70+i*9)+'" cy="240" r="2" fill="#98A2B3"/><circle cx="'+(70+i*9)+'" cy="249" r="2" fill="#98A2B3"/>';}).join('')+'<text class="pz-txt" x="96" y="270" text-anchor="middle">UPS</text>'+
+  (snd?'<path d="M142 226q8 10 0 20M150 220q14 16 0 32M158 214q20 22 0 44" fill="none" stroke="#F79009" stroke-width="2.4" stroke-linecap="round"/>':''));
+ /* 충방전기 본체 */
+ h+='<rect class="pz-body" x="208" y="26" width="176" height="252" rx="8"/><text class="pz-txt" x="296" y="18" text-anchor="middle">충방전기 (전면)</text>';
+ h+=g('fan','<circle class="pz-soft" cx="295" cy="57" r="18" style="stroke:var(--ink4)"/><path d="M295 43v28M281 57h28M285 47l20 20M305 47l-20 20" stroke="var(--ink4)" stroke-width="1.4"/><circle cx="295" cy="57" r="4" fill="var(--ink3)"/>');
+ h+=g('panel','<rect class="pz-soft" x="216" y="88" width="160" height="40" rx="4"/>');
+ h+=g('lamp','<circle cx="239" cy="104" r="8" fill="#12B76A"/><circle cx="239" cy="104" r="12" fill="none" stroke="#12B76A" stroke-width="1.4" opacity=".5"/><text class="pz-txt" x="239" y="125" text-anchor="middle" font-size="7">SYS ON</text>');
+ h+=g('btn','<rect x="268" y="95" width="28" height="18" rx="4" fill="var(--ink3)"/><text class="pz-txt" x="282" y="125" text-anchor="middle" font-size="7">ON/OFF</text>');
+ h+=g('emg','<circle cx="351" cy="103" r="17" fill="#FDE047"/><circle cx="351" cy="103" r="11" fill="#D92D20"/><text class="pz-wtxt" x="351" y="106" text-anchor="middle" font-size="7">EMG</text>');
+ var ch='';for(var i=0;i<4;i++){ch+='<rect class="pz-soft" x="220" y="'+(140+i*33)+'" width="152" height="26" rx="3"/>';for(var j=0;j<6;j++)ch+='<circle cx="'+(232+j*14)+'" cy="'+(153+i*33)+'" r="2.4" fill="#12B76A"/>';ch+='<rect x="330" y="'+(146+i*33)+'" width="34" height="14" rx="2" fill="var(--line)"/>';}
+ h+='<g'+(!all&&keys.length?' class="pz-dim"':'')+'>'+ch+'<text class="pz-txt" x="296" y="275" text-anchor="middle" font-size="7.5">채널 모듈 (내부는 PNE 점검)</text></g>';
+ /* 케이블 */
+ h+=g('cable','<path d="M384 196C430 196 440 172 522 168" fill="none" stroke="#F04438" stroke-width="4" stroke-linecap="round"/><path d="M384 212C442 214 452 178 576 168" fill="none" stroke="#344054" stroke-width="4" stroke-linecap="round"/>');
+ /* 지그 + 셀 */
+ h+=g('jig','<rect class="pz-soft" x="482" y="214" width="148" height="8" rx="2"/><rect class="pz-soft" x="490" y="222" width="6" height="58"/><rect class="pz-soft" x="616" y="222" width="6" height="58"/><rect x="490" y="178" width="132" height="36" rx="4" fill="var(--s-ln)"/><rect x="510" y="128" width="92" height="52" rx="5" fill="#98A2B3"/><rect x="516" y="120" width="14" height="10" rx="1" fill="#667085"/><rect x="570" y="120" width="14" height="10" rx="1" fill="#667085"/><path d="M514 118l10-10 12 6-8 6z" fill="#F04438"/><path d="M568 118l10-10 12 6-8 6z" fill="#344054"/><text x="556" y="160" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">셀</text><text class="pz-txt" x="556" y="236" text-anchor="middle" font-size="7.5">셀 고정 지그</text>');
+ /* 강조 */
+ var lg=[], list=all?['pc','lamp','button','emg','fan','ups','cable','jig']:keys, n=0, seen={};
+ list.forEach(function(k){var z=Z[k];if(!z)return;var key=z.b.join(',');if(seen[key]){lg.push([seen[key],z.l]);return;}n++;seen[key]=n;
+  var b=z.b;h+='<rect class="pz-hlf" x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="9"/><rect class="pz-hl" x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="9"/>';
+  var cx=b[0]+2,cy=b[1]+2;h+='<circle class="pz-bd" cx="'+cx+'" cy="'+cy+'" r="11"/><text class="pz-bdt" x="'+cx+'" y="'+(cy+4.2)+'" text-anchor="middle">'+n+'</text>';
+  lg.push([n,z.l]);});
+ h+='</svg>';
+ var leg='<div class="pic-lg">'+lg.map(function(x){return '<span><em>'+x[0]+'</em>'+E(x[1])+'</span>';}).join('')+'</div>';
+ return h+leg+'<p class="pic-note">이해를 돕기 위한 예시 그림입니다. 실제 장비 배치와 다를 수 있어요. 그림을 누르면 크게 볼 수 있어요.</p>';
+}
+
+/* ---------- 3) PC 화면 그림 ---------- */
+function bd(x,y,n){return '<circle class="pz-bd" cx="'+x+'" cy="'+y+'" r="11"/><text class="pz-bdt" x="'+x+'" y="'+(y+4.2)+'" text-anchor="middle">'+n+'</text>';}
+function hl(x,y,w,h){return '<rect class="pz-hlf" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/><rect class="pz-hl" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/>';}
+function winFrame(t){return '<rect class="pz-body" x="10" y="10" width="620" height="206" rx="8"/><rect x="10" y="10" width="620" height="24" rx="8" fill="var(--line2)"/><rect x="10" y="26" width="620" height="8" fill="var(--line2)"/><circle cx="26" cy="22" r="4" fill="#F04438"/><circle cx="40" cy="22" r="4" fill="#FDB022"/><circle cx="54" cy="22" r="4" fill="#12B76A"/><text class="pz-wtt" x="70" y="26">'+E(t)+'</text>';}
+function explorer(){
+ var h='<svg class="pic-svg" viewBox="0 0 640 226" role="img" aria-label="시스템 로그 폴더 찾는 화면 예시">'+winFrame('파일 탐색기');
+ h+='<rect x="22" y="42" width="596" height="22" rx="4" fill="var(--line2)"/><text class="pz-wtt" x="32" y="57">내 PC › 로컬 디스크 (C:) › <tspan fill="#A50034" font-weight="800">Program Files (x86) › Pne CTS Pro › Log</tspan></text>';
+ h+=hl(150,40,242,26)+bd(150,40,1);
+ var f=[['SystemLog_최근.log','오늘'],['SystemLog_어제.log','어제'],['SystemLog_이전.log','이전']];
+ f.forEach(function(x,i){var y=78+i*24;h+='<rect class="'+(i?'pz-row':'pz-rowh')+'" x="22" y="'+y+'" width="250" height="20" rx="3"/><rect x="30" y="'+(y+5)+'" width="10" height="10" rx="1" fill="#98A2B3"/><text class="pz-wtt" x="48" y="'+(y+14)+'">'+x[0]+'</text><text class="pz-txt" x="262" y="'+(y+14)+'" text-anchor="end">'+x[1]+'</text>';});
+ h+=hl(20,76,254,24)+bd(20,76,2);
+ h+='<rect x="288" y="74" width="330" height="132" rx="4" fill="var(--bg)" stroke="var(--line)"/>';
+ var L=['10:41:02  CH 03  RUN','10:41:58  CH 03  RUN','10:42:13  OTP  VALUE NO 3','10:42:14  CH 03  STOP'];
+ L.forEach(function(t,i){var y=96+i*24;h+='<text class="pz-wtt" x="300" y="'+y+'" font-family="monospace"'+(i===2?' fill="#B42318" font-weight="800"':'')+'>'+t+'</text>';});
+ h+=hl(292,128,322,26)+bd(292,128,3)+'</svg>';
+ return h+'<div class="pic-lg"><span><em>1</em>Program Files (x86) › Pne CTS Pro › Log</span><span><em>2</em>최신 로그 파일 열기</span><span><em>3</em>끊긴 시각 부근의 알람 줄 찾기</span></div><p class="pic-note">화면 예시입니다. 실제 폴더·파일 이름은 설비마다 다를 수 있어요.</p>';
+}
+function analyzer(){
+ var h='<svg class="pic-svg" viewBox="0 0 640 226" role="img" aria-label="채널 작업로그 찾는 화면 예시">'+winFrame('Analazer Pro · 시험결과');
+ h+='<rect class="pz-rowh" x="22" y="44" width="92" height="22" rx="4"/><text class="pz-wtt" x="32" y="59">CH 12 결과</text>'+hl(20,42,96,26)+bd(20,42,1);
+ h+='<rect x="540" y="44" width="78" height="22" rx="4" fill="#A50034"/><text x="579" y="59" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">작업로그</text>'+hl(536,40,86,30)+bd(536,40,2);
+ h+='<rect x="22" y="76" width="300" height="130" rx="4" fill="var(--bg)" stroke="var(--line)"/><polyline points="30,190 70,170 110,150 150,136 190,128 222,126 232,170 244,126 314,122" fill="none" stroke="#2E90FA" stroke-width="2.4"/><circle cx="232" cy="170" r="6" fill="none" stroke="#F04438" stroke-width="2"/><text class="pz-txt" x="30" y="92">전압</text>';
+ h+='<rect x="334" y="76" width="284" height="130" rx="4" fill="var(--bg)" stroke="var(--line)"/>';
+ var R=[['STEP','에러코드','시각'],['4','-','10:38:50'],['5','셀 413','10:42:13'],['5','STOP','10:42:14']];
+ R.forEach(function(r,i){var y=96+i*26;h+='<text class="pz-wtt" x="346" y="'+y+'"'+(i===0?' fill="var(--ink3)"':i===2?' fill="#B42318" font-weight="800"':'')+'>'+r[0]+'</text><text class="pz-wtt" x="400" y="'+y+'"'+(i===2?' fill="#B42318" font-weight="800"':'')+'>'+r[1]+'</text><text class="pz-wtt" x="520" y="'+y+'">'+r[2]+'</text>';});
+ h+=hl(338,134,276,26)+bd(338,134,3)+'</svg>';
+ return h+'<div class="pic-lg"><span><em>1</em>발생 채널의 시험결과 열기</span><span><em>2</em>오른쪽 위 작업로그</span><span><em>3</em>에러코드 · STEP · 시각 기록</span></div><p class="pic-note">화면 예시입니다. 메뉴 이름은 설비 버전마다 다를 수 있어요.</p>';
+}
+function box(title,inner,open,hint){return '<details class="pic-box"'+(open?' open':'')+'><summary>'+E(title)+(hint?'<small>'+E(hint)+'</small>':'')+'</summary>'+inner+'</details>';}
+window.LGES_PIC={scene:scene,explorer:explorer,analyzer:analyzer,icon:pickIcon};
+
+/* ---------- 4) 자체점검 분기별 위치 ---------- */
+var MX={L0:['log'],L1:['log'],A01:['lamp'],A02:['button'],A03:['ups'],A04:['upsSnd'],A05:['upsPwr'],B01:['log'],B02:['log'],B03:['log','jig'],B04:['log','panel'],B05:['log','fan'],B06:['emg'],
+ C01:['chlog'],C02:['chlog','clip'],C03:['chlog','pin'],C04:['chlog'],C05:['chlog'],C06:['chlog'],C07:['chlog','cable'],C08:['chlog','pin']};
+function mxId(card){
+ var h=card.querySelector('h3');var t=h?h.textContent:'';
+ var m=t.match(/^([ABC]\d\d) ·/);if(m)return m[1];
+ if(/먼저 시스템 로그/.test(t))return 'L0';
+ if(/^로그에 찍힌 알람을 고르세요/.test(t))return 'L1';
+ if(/로그 찾는 순서/.test(t))return 'LOG:'+t;
+ if(/^정상으로 돌아왔어요/.test(t))return 'OK';
+ return '';
+}
+function decoMx(card){
+ if(card.getAttribute('data-pic'))return;card.setAttribute('data-pic','1');
+ if(card.closest('#p-guide'))return;
+ var id=mxId(card);
+ if(id&&MX[id]){
+  var where=null;card.querySelectorAll('.mx-item>b').forEach(function(b){if(!where&&/^① 어디서/.test(b.textContent))where=b.parentNode;});
+  var html=box('그림으로 보는 확인 위치',scene(MX[id],{aria:id+' 확인 위치 그림'}),true,'누르면 접기');
+  var k=MX[id];
+  if(k.indexOf('log')>=0)html+=box('PC 화면에서 시스템 로그 찾기',explorer(),id==='L0','그림 보기');
+  if(k.indexOf('chlog')>=0)html+=box('PC 화면에서 채널 작업로그 찾기',analyzer(),false,'그림 보기');
+  var d=document.createElement('div');d.innerHTML=html;
+  var ref=where?where.nextSibling:(card.querySelector('.mx-path')||card.querySelector('h3')).nextSibling;
+  while(d.firstChild)card.insertBefore(d.firstChild,ref);
+ } else if(id.indexOf('LOG:')===0){
+  var t=id.slice(4),d2=document.createElement('div');
+  d2.innerHTML=(/채널/.test(t)?'':box('시스템 로그 찾는 화면',explorer(),true))+(/시스템/.test(t)?'':box('채널 작업로그 찾는 화면',analyzer(),/채널/.test(t)));
+  var p=card.querySelector('.mx-muted');var r2=p?p.nextSibling:null;while(d2.firstChild)card.insertBefore(d2.firstChild,r2);
+ } else if(id==='OK'){
+  var h3=card.querySelector('h3');if(h3){var o=document.createElement('div');o.className='pic-ok';o.innerHTML=icon('ok','pic-big','ok','정상 복구')+'<b>조치가 끝났어요. 기록을 남겨 두면 재발했을 때 원인을 빨리 찾을 수 있어요.</b>';h3.parentNode.insertBefore(o,h3.nextSibling);}
+ }
+ card.querySelectorAll('.mx-cl li').forEach(function(li){if(li.querySelector('.pic-i'))return;var tx=li.textContent,p=pickIcon(tx);li.insertAdjacentHTML('afterbegin',icon(p.k,'pic-i',p.t,ICN[p.k]));});
+}
+/* ---------- 5) 답변 단계 아이콘 · 지금 할 일 그림 ---------- */
+var SC=[[/EMG|비상\s*정지/i,'emg'],[/UPS.*(경고음|부저)/i,'upsSnd'],[/UPS/i,'ups'],[/SYS\s*ON.*표시등|표시등/i,'lamp'],[/SYS\s*ON\/OFF|ON\/OFF\s*버튼/i,'button'],[/팬|FAN/i,'fan'],[/Editor|프로그램|스케줄|안전조건/i,'pc'],[/클립|O링/,'clip'],[/리노핀|접점/,'pin'],[/셀|지그/,'jig'],[/전류\s*케이블|케이블/,'cable'],[/작업로그|Anal/i,'chlog'],[/시스템\s*로그|CTS|로그/i,'log']];
+function sceneKey(t){for(var i=0;i<SC.length;i++)if(SC[i][0].test(t))return SC[i][1];return '';}
+function decoAns(root){
+ root.querySelectorAll('ol.todo li').forEach(function(li){
+  if(li.querySelector('.pic-i'))return;var tx=li.querySelector('.tx');if(!tx)return;
+  var p=pickIcon(tx.textContent);var ck=li.querySelector('.ck');
+  var tmp=document.createElement('span');tmp.innerHTML=icon(p.k,'pic-i',p.t,ICN[p.k]);
+  li.insertBefore(tmp.firstChild,ck?ck.nextSibling:li.firstChild);});
+ root.querySelectorAll('.v5-now:not(.has-pic)').forEach(function(b){
+  b.classList.add('has-pic');var staff=b.classList.contains('v5-staff');
+  var t=(b.querySelector('b')||b).textContent, p=staff?{k:'stop',t:'bad'}:pickIcon(t);
+  b.insertAdjacentHTML('afterbegin',icon(p.k,'pic-big',p.t,ICN[p.k]));
+  if(staff)return;
+  var card=b.closest('.card')||root, all='';card.querySelectorAll('ol.todo .tx').forEach(function(x){all+=' '+x.textContent;});
+  var keys=[],k1=sceneKey(t);if(k1)keys.push(k1);
+  var k2=sceneKey(all.replace(t,''));if(k2&&keys.indexOf(k2)<0&&Z[k2]&&(!k1||Z[k2].p!==Z[k1].p))keys.push(k2);
+  if(!keys.length)return;
+  var d=document.createElement('div');d.innerHTML=box('어디를 보나요? 위치 그림',scene(keys),false,'그림 보기');
+  b.parentNode.insertBefore(d.firstChild,b.nextSibling);});
+}
+function deco(root){
+ if(!root||!root.querySelectorAll)return;
+ try{
+  if(root.matches&&root.matches('.mx'))decoMx(root);
+  root.querySelectorAll('.mx').forEach(decoMx);
+  decoAns(root);
+ }catch(e){if(window.console)console.warn('pic',e);}
+}
+var msgs=document.getElementById('msgs');
+if(msgs&&window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)deco(n);});});}).observe(msgs,{childList:true,subtree:true});}
+if(msgs)deco(msgs);
+
+/* ---------- 6) 「위치 그림」 질문 ---------- */
+function picCard(){
+ return '<div class="card plain fade pic-card"><h3>그림으로 보는 확인 위치</h3><p class="v5-muted">자체점검에서 자주 보는 위치입니다. 번호를 보고 해당 위치를 확인하세요. 덮개를 열거나 내부를 만지지 마세요.</p>'+
+  box('충방전기 주변 확인 위치',scene([],{all:1}),true)+box('PC 화면에서 시스템 로그 찾기',explorer(),false,'그림 보기')+box('PC 화면에서 채널 작업로그 찾기',analyzer(),false,'그림 보기')+
+  '<div class="v5-acts"><button type="button" class="btn" data-q="자체점검 시작">자체점검 시작</button><button type="button" class="btn pri" data-tos>TOS 고장접수</button></div></div>';
+}
+var base=window.LGESReply;
+if(typeof base==='function'){
+ window.LGESReply=function(q){
+  var s=String(q||'').replace(/\s+/g,'');
+  if(/^(?:장비)?(?:위치그림|그림|그림보기|장비그림|확인위치|어디를봐야(?:해|하나요|돼요)?\??|위치그림보기)$/.test(s))return picCard();
+  return base.apply(this,arguments);
+ };
+}
+
+/* ---------- 7) 이용 안내 · 첫 화면 ---------- */
+try{
+ var gd=document.querySelector('#p-guide .scroll');
+ if(gd&&!document.getElementById('picguide')){
+  var c=document.createElement('div');c.id='picguide';c.className='card plain pic-guide';c.style.marginTop='16px';
+  c.innerHTML='<h3>그림으로 보는 확인 위치</h3><p class="v5-muted">자체점검 화면에서는 단계마다 이런 그림이 함께 나와요. 대화창에 「위치 그림」이라고 입력해도 볼 수 있어요.</p>'+
+   box('충방전기 주변 확인 위치',scene([],{all:1}),true)+box('PC 화면에서 시스템 로그 찾기',explorer(),false,'그림 보기')+box('PC 화면에서 채널 작업로그 찾기',analyzer(),false,'그림 보기')+
+   '<div class="pic-lg" style="padding:12px 0 0">'+['eye','lamp','cable','power','pc','cell','part','tos','stop'].map(function(k){return '<span>'+icon(k,'pic-i',k==='stop'?'bad':k==='tos'?'tos':'',ICN[k])+E(ICN[k])+'</span>';}).join('')+'</div>'+
+   '<p class="v5-muted" style="margin-top:6px">답변의 단계 앞 그림은 무엇을 하는 단계인지 알려 줘요.</p>';
+  var g2=document.getElementById('v5gdate')||gd.querySelector('.ph');gd.insertBefore(c,g2?g2.nextSibling:gd.firstChild);
+ }
+ var hero=document.getElementById('hero');
+ if(hero&&!document.getElementById('picbtn')){
+  var b=document.createElement('div');b.id='picbtn';b.className='mx-actions';b.style.justifyContent='center';
+  b.innerHTML='<button type="button" class="mx-btn mx-k-sub" data-q="위치 그림" data-ql="그림으로 확인 위치 보기">그림으로 확인 위치 보기</button>';
+  var dt=document.getElementById('v5date');hero.insertBefore(b,dt||null);
+ }
+}catch(e){if(window.console)console.warn('pic ui',e);}
+
+/* ---------- 8) 그림 크게 보기 ---------- */
+var zm=document.createElement('div');zm.className='pic-zoom';zm.setAttribute('role','dialog');zm.setAttribute('aria-label','그림 크게 보기');
+document.body.appendChild(zm);
+document.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(zm.classList.contains('show')){zm.classList.remove('show');zm.innerHTML='';return;}
+ var sv=t.closest('.pic-svg');if(!sv)return;
+ var wrap=sv.parentNode.cloneNode(true);var sm=wrap.querySelector('summary');if(sm)sm.remove();
+ zm.innerHTML='<div class="pz-in"><button type="button" class="pz-cl">닫기</button></div>';
+ var inn=zm.firstChild;Array.prototype.slice.call(wrap.childNodes).forEach(function(n){inn.appendChild(n);});
+ zm.classList.add('show');
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){zm.classList.remove('show');zm.innerHTML='';}});
 })();
 </script>
 </body></html>
