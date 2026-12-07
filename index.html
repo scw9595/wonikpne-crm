@@ -1025,6 +1025,44 @@ html.th-d .gq{background:var(--card)}
 html.th-d .qs:hover{border-color:#33363B}
 html.th-d .dock{background:linear-gradient(to bottom,rgba(22,24,28,0),var(--bg) 26%)}
 </style>
+
+<style id="v5css">
+.v5-src{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 4px;padding:9px 12px;border:1px solid var(--ln,#e3e6ea);border-radius:10px;font-size:12.5px;line-height:1.5;background:var(--card,#fff)}
+.v5-sr{flex:1 1 260px;color:var(--fg2,#5b6470)}.v5-sr b{margin-right:6px;color:var(--fg,#1d232b)}
+.v5-dt{color:var(--fg3,#8a929c);font-size:11.5px}
+.v5-cf{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:700;font-size:12px;white-space:nowrap}
+.v5-ok{background:#E7F6EC;color:#18794E}.v5-info{background:#E8F0FE;color:#1A56C4}.v5-ref{background:#FFF4E0;color:#9A5B00}.v5-mute{background:#EEF0F3;color:#59626D}
+.v5-now{margin:10px 0 12px;padding:12px 14px;border-radius:12px;border:2px solid var(--pri,#A50034);background:color-mix(in srgb,var(--pri,#A50034) 6%,transparent)}
+.v5-now .v5-nl{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--pri,#A50034);margin-bottom:3px}
+.v5-now b{display:block;font-size:1.12em;line-height:1.45}
+.v5-now small{display:block;margin-top:4px;color:var(--fg2,#5b6470);font-size:12.5px}
+.v5-staff{border-color:#B42318;background:color-mix(in srgb,#B42318 6%,transparent)}.v5-staff .v5-nl{color:#B42318}
+.v5-warn{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#B42318;font-size:12.5px}
+.v5-fold{margin:10px 0;border:1px solid var(--ln,#e3e6ea);border-radius:10px;padding:0 12px}
+.v5-fold summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:13.5px;color:var(--fg2,#5b6470)}
+.v5-fold[open] summary{border-bottom:1px solid var(--ln,#e3e6ea);margin-bottom:8px}
+.v5-fix{font-size:12.5px;color:var(--fg2,#5b6470);margin:0 0 6px}
+.v5-fb{margin-top:10px}.v5-muted{color:var(--fg2,#5b6470);font-size:13px}
+.v5-cand{display:grid;gap:6px;margin:8px 0}
+.v5-cand button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--ln,#e3e6ea);border-radius:10px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}
+.v5-cand button em{font-style:normal;font-weight:800;min-width:64px;color:var(--pri,#A50034)}
+.v5-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.v5-bar{display:flex;gap:8px;margin:0 0 8px}
+.v5-bar button{flex:1;min-height:42px;border:1px solid var(--ln,#d9dde2);border-radius:10px;background:var(--card,#fff);color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.v5-bar button.pri{background:var(--pri,#A50034);border-color:var(--pri,#A50034);color:#fff}
+#p-chat.fresh .v5-bar{display:none}
+.v5-base{margin-top:14px;font-size:12px;color:var(--fg3,#8a929c);line-height:1.6}
+.v5-gd{margin-top:16px}.v5-gd ul{list-style:none;padding:0;margin:8px 0}.v5-gd li{margin:6px 0;font-size:13.5px}.v5-gd .v5-cf{margin-right:6px}
+.v5-pop{position:fixed;inset:0;background:rgba(15,18,22,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.v5-pop.show{display:flex}
+.v5-pin{background:var(--card,#fff);color:var(--fg,#1d232b);border-radius:14px;max-width:420px;width:100%;padding:18px}
+.v5-ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.v5-ph b{font-size:16px}
+.v5-ph button{border:1px solid var(--ln,#d9dde2);background:transparent;color:inherit;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.v5-pin ul{list-style:none;padding:0;margin:10px 0 0}.v5-pin li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--ln,#e3e6ea)}.v5-pin li b{min-width:56px}
+html.th-d .v5-ok{background:#12301F;color:#7BD8A3}html.th-d .v5-info{background:#14233F;color:#8DB4FF}html.th-d .v5-ref{background:#33260F;color:#F0BE6A}html.th-d .v5-mute{background:#23272D;color:#AEB6C0}
+@media (max-width:860px){.v5-bar button{min-height:46px;font-size:15px}.v5-now b{font-size:1.08em}}
+@media print{.v5-bar,.v5-pop{display:none!important}.v5-fold{border:0}.v5-fold>*{display:block}}
+</style>
 </head><body>
 <div class="app">
 <header class="top">
@@ -2605,6 +2643,226 @@ $('st-review').addEventListener('change',e=>{const k=e.target.dataset.k,i=Number
  if(C.ck){var kb=document.querySelector('#segK [data-k="'+C.ck+'"]');if(kb)kb.click();}
  if(C.start==='codes'){var cb=document.querySelector('[data-tab="codes"]');if(cb)cb.click();}
  else if(C.start==='mx'){var mb=document.querySelector('.mx-start .mx-hero');if(mb)setTimeout(function(){mb.click();},0);}
+})();
+</script>
+<script>
+/* ===== v5 개선: 다시 묻기 · 오타 보정 · 답변 근거/확신도 · 결론 먼저 · 결과 없을 때 대안 · 하단 고정 버튼 · 기준일 ===== */
+(function(){
+var CUST=!!window.LGES_CUSTOMER;
+var DATA_DATE='2026.12.07';
+var SRC={
+ code:'LGES 채널·EMG 코드 리스트(2025.01.24)',
+ guide:'대전LGES 충방전기 고객용 알람조치 가이드',
+ rec:'원익피앤이 현장 조치 기록(2026.01~11)',
+ man:'원익피앤이 매뉴얼'
+};
+function E(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function txt(h){return String(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();}
+
+/* ---------- 1) 오타·띄어쓰기 보정 ---------- */
+var TYPO=[
+ [/교[채캐체]/g,'교체'],[/교체방법/g,'교체 방법'],
+ [/끈[김겨겼어]/g,function(m){return {'끈김':'끊김','끈겨':'끊겨','끈겼':'끊겼','끈어':'끊어'}[m]||m;}],
+ [/끊킴|끈킴/g,'끊김'],
+ [/쎌/g,'셀'],[/이엠지|에머전시/gi,'EMG'],
+ [/안켜/g,'안 켜'],[/안되/g,'안 되'],[/안돼/g,'안 돼'],[/안들어/g,'안 들어'],
+ [/스케쥴/g,'스케줄'],[/썸미스터|써미스타/g,'써미스터'],
+ [/퓨즈|휴즈/g,'퓨즈']
+];
+var NOUN=/(퓨즈|FUSE|인버터|UPS|ENO|SMPS|PCB|IGBT|CF ?카드|챔버|칠러|통신|전원|온도|전압|전류|스케줄|프로그램|채널보드|출력배선)(?=(교체|방법|연동|불량|이상|끊김|안 |안$|오류|에러|설정|작성))/gi;
+function fixTypo(q){
+ var o=String(q||''),n=o;
+ TYPO.forEach(function(t){n=n.replace(t[0],t[1]);});
+ n=n.replace(NOUN,'$1 ').replace(/\s+/g,' ').trim();
+ return n;
+}
+/* 음절 단위 편집거리 (결과가 없을 때만 사용) */
+function lev(a,b){a=Array.from(a);b=Array.from(b);var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];}for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+var VOCAB=null;
+function vocab(){
+ if(VOCAB)return VOCAB;
+ var v=['교체','퓨즈','인버터','통신','끊김','전원','온도','전압','전류','챔버','칠러','연동','스케줄','안전조건','도어','비상','정전','과열','릴레이','프로그램','로그','부팅','모니터링','교정','지그','체결','배선','센서','온도선','온도상한','전압상한','전류상한','충방전기','채널','멈춤','시험','작업','설정','켜기','끄기','먹통','방법'];
+ try{(window.R||[]).forEach(function(r){var w=String(r.n||'').replace(/\s+/g,'');if(w.length>=2&&w.length<=6&&/^[가-힣]+$/.test(w))v.push(w);});}catch(e){}
+ VOCAB=Array.from(new Set(v));return VOCAB;
+}
+function fuzzy(q){
+ var changed=false;
+ var out=q.split(/\s+/).map(function(tk){
+  if(!/^[가-힣]{2,8}$/.test(tk))return tk;
+  var core=tk.replace(/(이|가|을|를|은|는|에|에서|요|해요|돼요|되요)$/,'');if(core.length<2)return tk;
+  if(vocab().indexOf(core)>=0)return tk;
+  var best=null,bd=9;vocab().forEach(function(w){if(Math.abs(w.length-core.length)>1)return;var d=lev(core,w);if(d<bd){bd=d;best=w;}});
+  var lim=core.length>=4?2:1;
+  if(best&&bd<=lim&&bd>0){changed=true;return best+tk.slice(core.length);}
+  return tk;
+ }).join(' ');
+ return changed?out:null;
+}
+
+/* ---------- 2) 다시 묻기 (한 단어처럼 범위가 넓은 질문) ---------- */
+var CLAR={
+ '온도':['온도가 0도로 나와요','온도상한 알람','온도선 확인 방법','온도 교정 방법'],
+ '전원':['장비 전원이 안 켜져요','충방전기 켜는 법','순간정전 후 채널 정지','UPS 알람'],
+ '통신':['연결이 자꾸 끊겨요','챔버 통신이 안 돼요','통신 오류 알람'],
+ '연결':['연결이 자꾸 끊겨요','챔버 연동이 안 돼요'],
+ '전압':['전압이 이상해요','전압상한 알람','OVP 알람'],
+ '전류':['전류가 안 들어가요','전류상한 알람'],
+ '챔버':['챔버 연동이 안 돼요','챔버 알람'],
+ '퓨즈':['퓨즈 교체 방법','퓨즈 알람'],
+ '인버터':['인버터 교체 방법','인버터 그룹 에러'],
+ 'ups':['UPS 알람','UPS 교체 방법','순간정전 후 채널 정지'],
+ '알람':['자체점검 시작','셀 165','EMG 7'],
+ '에러':['자체점검 시작','셀 165','EMG 7'],
+ '고장':['자체점검 시작','장비 전원이 안 켜져요','연결이 자꾸 끊겨요']
+};
+function clarify(q){
+ var k=String(q).trim().toLowerCase().replace(/[?？.!~]+$/,'').replace(/\s*(이상|문제|관련)$/,'');
+ var list=CLAR[k];if(!list)return null;
+ return '<p class="say">「'+E(q)+'」에 대해 어떤 것이 궁금하세요? 가장 가까운 것을 골라 주세요.</p>'+
+  '<div class="card plain fade v5-ask"><h3>무엇을 찾으세요?</h3><div class="chips lchips">'+
+  list.map(function(x){return '<button class="chip" data-q="'+E(x)+'">'+E(x)+'</button>';}).join('')+
+  '</div><p class="v5-muted">원하는 항목이 없으면 증상을 한 문장으로 적어 주세요. 예) 시험 시작하면 바로 멈춰요</p></div>';
+}
+
+/* ---------- 3) 답변 종류 판단 → 근거·확신도 ---------- */
+var LV={exact:['정확한 조치','v5-ok'],guide:['점검 순서','v5-ok'],man:['매뉴얼 안내','v5-info'],ref:['참고 사례','v5-ref'],check:['공통 안내','v5-ref'],pick:['선택 필요','v5-mute'],none:['찾지 못함','v5-mute'],data:['접수 기록','v5-info']};
+function classify(h){
+ var m;
+ if(/class="card plain mx/.test(h))return {k:'guide',src:SRC.guide+' (자체점검 매트릭스)'};
+ if((m=h.match(/class="card ans fade[^"]*" data-i="(\d+)"/))){
+  var r=(window.R||[])[+m[1]]||{};
+  var lab=(r.k||'')+' '+(r.c==null?'':r.c);
+  var extra='';var n=h.match(/이 알람으로 접수된 고장 (\d+)건/);if(n)extra=' · 현장 조치 기록 '+n[1]+'건(참고)';
+  if(r.x)return {k:'exact',src:SRC.code+' 「'+lab.trim()+'」'+extra,r:r};
+  return {k:'check',src:'알람 코드표 「'+lab.trim()+'」 · 이 코드는 코드 리스트에 개별 조치가 없어 분류별 공통 안내를 보여 줍니다'+extra,r:r};
+ }
+ if(/data-lq="/.test(h)&&/학습<\/span><b>AI/.test(h)){var c=h.match(/분석한 유사 고장<\/b>([\d,]+)건/);return {k:'ref',src:SRC.rec+(c?' 중 유사 고장 '+c[1]+'건 분석':'')+' · 과거 기록에서 추정한 순서이므로 확정 조치가 아닙니다'};}
+ if(/충방전기 켜고 끄는 방법/.test(h))return {k:'man',src:'CTSPro 운영 매뉴얼 3-1~3-4 · 리니어 충방전기 턴온 매뉴얼'};
+ if((m=h.match(/출처:\s*([^<·]+?)\s*(?:·|<)/)))return {k:'man',src:SRC.man+' 「'+txt(m[1])+'」'};
+ if(/원익피앤이 매뉴얼 기준/.test(h))return {k:'man',src:SRC.man};
+ if(/여러 코드표에 있어요|골라 주세요|v5-ask|대상 확인/.test(h))return {k:'pick',src:''};
+ if(/목록에 없어요|찾지 못했어요|판단하기 어려워요/.test(h))return {k:'none',src:''};
+ if(/data-ct-open|접수내역|신고자/.test(h))return {k:'data',src:'정산센터 접수·조치 기록 (내부용)'};
+ return null;
+}
+function srcBar(c){
+ if(!c||c.k==='pick'||c.k==='none')return '';
+ var l=LV[c.k];
+ return '<div class="v5-src"><span class="v5-cf '+l[1]+'">'+l[0]+'</span><span class="v5-sr"><b>근거</b>'+E(c.src)+'</span><span class="v5-dt">자료 기준 '+DATA_DATE+'</span></div>';
+}
+
+/* ---------- 4) 결론 먼저 ---------- */
+function firstStep(h){var m=h.match(/<ol class="todo">[\s\S]*?<span class="tx">([\s\S]*?)<\/span>/);return m?txt(m[1]):'';}
+function countSteps(h){var m=h.match(/<ol class="todo">([\s\S]*?)<\/ol>/);return m?(m[1].match(/<li/g)||[]).length:0;}
+function nowBox(h,c){
+ if(!c||!(c.k==='exact'||c.k==='check'||c.k==='ref'||c.k==='man'))return h;
+ var f=firstStep(h);if(!f)return h;
+ var n=countSteps(h);
+ var staff=c.k==='man'&&/승인된 정비 담당자/.test(h);
+ var box=staff?'<div class="v5-now v5-staff"><span class="v5-nl">지금 할 일</span><b>직접 작업하지 말고 TOS 고장접수시스템에 접수해 주세요</b><small>아래 '+(n?n+'단계 ':'')+'절차는 승인된 정비 담당자용입니다. 작업 범위를 확인하는 참고용으로만 보세요.</small></div>'
+  :'<div class="v5-now"><span class="v5-nl">지금 할 일</span><b>'+E(f)+'</b><small>'+(n>1?'모두 '+n+'단계 · 아래에서 한 단계씩 체크하세요':'아래 내용을 확인하세요')+'</small></div>';
+ var at=h.search(/<p class="svx|<div class="st c-|<div class="h4">/);
+ if(at<0)return h;
+ return h.slice(0,at)+box+h.slice(at);
+}
+/* 접기: 과거 기록 원인 블록 */
+function fold(h){
+ return h.replace(/(<div class="cz alk">[\s\S]*?)(?=<div class="tos">)/,function(all){
+  var n=(all.match(/이 알람으로 접수된 고장 (\d+)건/)||[])[1];
+  return '<details class="v5-fold"><summary>현장 조치 기록에서 본 원인 '+(n?'('+n+'건) ':'')+'보기</summary>'+all+'</details>';});
+}
+
+/* ---------- 5) 결과가 없을 때 대신 보여 주기 ---------- */
+function nearCodes(q){
+ var R=window.R||[];var out=[];
+ var num=(q.match(/\d+/)||[])[0];if(num&&num.length>4)num=null;
+ var kind=/emg|이엠지/i.test(q)?'EMG':(/셀|cell/i.test(q)?'셀':null);
+ if(num){
+  num=+num;
+  out=R.filter(function(r){return !kind||r.k===kind;}).slice().sort(function(a,b){return Math.abs(a.c-num)-Math.abs(b.c-num);}).slice(0,3);
+ } else {
+  try{var s=window.ENG.search(q,null);out=s.res.slice(0,3).map(function(x){return x.r;});}catch(e){}
+ }
+ return out;
+}
+function fallback(q){
+ var c=nearCodes(q);
+ var h='<div class="card plain fade v5-fb"><h3>대신 이렇게 해 보세요</h3>';
+ if(c.length){
+  h+='<p class="v5-muted">'+(/\d/.test(q)?'번호가 가까운 알람':'비슷한 알람')+'이에요. 화면에 뜬 알람과 같은지 확인해 보세요.</p><div class="v5-cand">'+
+   c.map(function(r){return '<button type="button" data-q="'+E(r.k+' '+r.c)+'"><em>'+E(r.k+' '+r.c)+'</em>'+E(r.n)+'</button>';}).join('')+'</div>';
+ }
+ h+='<div class="v5-acts"><button type="button" class="btn" data-q="자체점검 시작">자체점검 시작</button><button type="button" class="btn pri" data-tos>TOS 고장접수</button><button type="button" class="btn" data-ctc>담당자 연락처</button></div>';
+ h+='<p class="v5-muted">알람 코드라면 「셀 165」, 「EMG 7」처럼 구분과 번호를 함께 적어 주세요.</p></div>';
+ return h;
+}
+
+/* ---------- 6) 응답 감싸기 ---------- */
+var base=window.LGESReply;
+function enhance(q,h,note){
+ var c=classify(h);
+ if(c&&c.k==='none')h+=fallback(q);
+ h=nowBox(h,c);h=fold(h);
+ h+=srcBar(c);
+ if(note)h='<p class="v5-fix">'+note+'</p>'+h;
+ return h;
+}
+function reply2(q){
+ q=String(q||'').trim();
+ var cl=clarify(q);if(cl)return cl;
+ var q2=fixTypo(q),note='';
+ if(q2!==q)note='입력을 고쳐서 찾았어요: 「'+E(q)+'」 → 「'+E(q2)+'」';
+ var h=base(q2);
+ var c=classify(h);
+ if(c&&c.k==='none'&&/^\s*(?:셀|cell|emg)?\s*\d{1,5}\s*번?\s*$/i.test(q2)&&window.ARENDER&&window.ENG){try{var hc=window.ARENDER(window.ENG.ask(q2),q2);if(hc&&classify(hc)&&classify(hc).k!=='none'){h=hc;c=classify(h);}}catch(e){}}
+ if(c&&c.k==='ref'&&/입력한 증상<\/b> 증상이네요/.test(h)){h='<p class="say">「'+E(q)+'」만으로는 어떤 고장인지 판단하기 어려워요.</p><div class="card plain fade"><h3>찾지 못했어요</h3><p>증상을 한 문장으로 적거나 알람 코드를 입력해 주세요. 예) 연결이 자꾸 끊겨요, 셀 165</p></div>';c=classify(h);}
+ if(c&&c.k==='none'){
+  var q3=fuzzy(q2);
+  if(q3&&q3!==q2){var h3=base(q3),c3=classify(h3);if(c3&&c3.k!=='none'){h=h3;note='입력을 고쳐서 찾았어요: 「'+E(q)+'」 → 「'+E(q3)+'」';}}
+ }
+ return enhance(q,h,note);
+}
+if(typeof base==='function'){window.LGESReply=reply2;window.LGESCaseChat=reply2;}
+window.LGES_V5={fixTypo:fixTypo,fuzzy:fuzzy,classify:classify,clarify:clarify};
+
+/* ---------- 7) 하단 고정 버튼 · 담당자 연락 · 기준일 ---------- */
+if(typeof document==='undefined'||!document.body||!document.getElementById('p-chat'))return;
+try{
+ var dock=document.querySelector('#p-chat .dock .wrap');
+ if(dock&&!document.getElementById('v5bar')){
+  var bar=document.createElement('div');bar.id='v5bar';bar.className='v5-bar';
+  bar.innerHTML='<button type="button" class="pri" data-tos>TOS 접수</button><button type="button" data-new>다시 검색</button><button type="button" data-ctc>담당자 연락</button>';
+  dock.insertBefore(bar,dock.firstChild);
+ }
+ var hero=document.getElementById('hero');
+ if(hero&&!document.getElementById('v5date')){
+  var p=document.createElement('p');p.id='v5date';p.className='v5-base';
+  p.textContent='자료 기준 '+DATA_DATE+' · '+SRC.code+' · '+SRC.guide+' · '+SRC.man+' · '+SRC.rec;
+  hero.appendChild(p);
+ }
+ var gd=document.querySelector('#p-guide .ph');
+ if(gd&&!document.getElementById('v5gdate')){
+  var g=document.createElement('div');g.id='v5gdate';g.className='card plain v5-gd';
+  g.innerHTML='<h3>답변 근거와 자료 기준일</h3><p>답변 아래에 <b>근거</b>와 <b>확신도</b>가 표시됩니다.</p><ul>'+
+  '<li><span class="v5-cf v5-ok">정확한 조치</span> LGES 코드 리스트나 고객용 알람조치 가이드에 적힌 조치입니다.</li>'+
+  '<li><span class="v5-cf v5-info">매뉴얼 안내</span> 원익피앤이 매뉴얼에서 찾은 내용입니다.</li>'+
+  '<li><span class="v5-cf v5-ref">참고 사례</span> 과거 조치 기록으로 추정한 순서입니다. 확정 조치가 아니니 해결되지 않으면 접수해 주세요.</li>'+
+  '<li><span class="v5-cf v5-ref">공통 안내</span> 코드 리스트에 개별 조치가 없어 분류별 공통 안내를 보여 줍니다.</li></ul>'+
+  '<p class="v5-muted">자료 기준 '+DATA_DATE+' · '+E(SRC.code)+' · '+E(SRC.guide)+' · '+E(SRC.man)+' · '+E(SRC.rec)+'</p>';
+  gd.parentNode.insertBefore(g,gd.nextSibling);
+ }
+ var pop=document.createElement('div');pop.className='v5-pop';pop.id='v5pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
+ pop.innerHTML='<div class="v5-pin"><div class="v5-ph"><b>WONIK PNE 담당자</b><button type="button" data-ctcx aria-label="닫기">닫기</button></div>'+
+  '<p>조치해도 해결되지 않으면 먼저 TOS 고장접수시스템에 접수해 주세요. 문의가 필요하면 아래 담당자에게 연락해 주세요.</p>'+
+  '<ul><li><b>서정우</b><a href="mailto:cw.seo@wonik.com">cw.seo@wonik.com</a></li><li><b>심우민</b><a href="mailto:woomin@wonik.com">woomin@wonik.com</a></li></ul></div>';
+ document.body.appendChild(pop);
+ document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('[data-ctc]')){e.preventDefault();pop.classList.add('show');return;}
+  if(t.closest('[data-ctcx]')||t===pop){pop.classList.remove('show');}
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')pop.classList.remove('show');});
+}catch(err){if(window.console)console.warn('v5 ui',err);}
 })();
 </script>
 </body></html>
